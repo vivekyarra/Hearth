@@ -1,5 +1,5 @@
-root = Screen("danger", [headline, verdict, callMom, callIrs, claimIdentity, claimDebt, claimPayment, claimSecrecy, evOfficial, evContact, evReports, evAlerts, evLegit, cost, family])
-headline = BigMessage("Confirmed: it's a scam", "Mom has been told to hang up. Call her now and keep her on the line.")
+root = Screen("danger", [headline, task, lookup, scamButton, callMom, callIrs, verdict, claimIdentity, claimDebt, claimPayment, claimSecrecy, evOfficial, evContact, evReports, evAlerts, evLegit, cost, family])
+headline = BigMessage("Confirmed: it's a scam", "Mom is still on the call. Check the debt claim, then call her.")
 verdict = VerdictBanner("SCAM_CONFIRMED", reasons)
 reasons = ["The IRS never asks for gift cards.", "The debt claim is contradicted."]
 callMom = ActionButton("Call Mom", "primary", @CallMom())
@@ -21,3 +21,7 @@ rLegit = Receipt("Monid", 0, "live", "fixture-not-billed")
 cost = CostMeter(0, 0.10, 10)
 family = FamilyPresence(members)
 members = [{name: "{{name}}", state: "Told to hang up"}, {name: "{{papa}}", state: "Says it's a scam"}, {name: "{{rohan}}", state: "Sent a voice note"}]
+task = CheckTask("The caller says Mom owes {{amount}}. Check her IRS account.", steps, @BalanceChecked(0))
+steps = ["Open the IRS account lookup below (simulated for this demo)", "Compare the balance with what the caller claims", "Tell Hearth what you find"]
+lookup = SimulatedLookup("Check Mom's IRS account", "Balance due", "$0.00", "Simulated IRS account lookup — demo only. Not a real IRS system.")
+scamButton = ActionButton("She owes nothing — it's a scam", "danger", Action([@BalanceChecked(0), @VerdictScam()]))

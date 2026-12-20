@@ -156,7 +156,7 @@ export function computePresence(c: Case): { name: string; state: string }[] {
     CLOSED: "Hung up · safe",
   };
   const papaLast = [...c.familyActions].reverse().find((a) => a.by === "papa");
-  let papa = c.status === "LISTENING" ? "Standing by" : "Checking claims";
+  let papa = c.status === "LISTENING" ? "Standing by" : "Checking her IRS account";
   if (papaLast?.type === "verdict_scam") papa = "Says it's a scam";
   else if (papaLast?.type === "balance_checked") {
     const amt = Number((papaLast.data as { amount?: number } | undefined)?.amount ?? NaN);
@@ -165,14 +165,13 @@ export function computePresence(c: Case): { name: string; state: string }[] {
   else if (papaLast?.type === "confirm_real_irs") papa = "Called the real IRS with Mom";
   else if (papaLast?.type === "call_mom") papa = "Calling Mom";
   else if (c.status === "CLOSED") papa = "Checked on Mom";
-  else if (c.status === "SCAM_CONFIRMED") papa = "Says it's a scam";
   else if (c.status === "SAFE_LEGIT") papa = "Marked it legitimate";
 
   const rohanLast = [...c.familyActions].reverse().find((a) => a.by === "rohan");
   let rohan = c.status === "LISTENING" ? "Standing by" : "Ready to help";
   if (rohanLast?.type === "voice_note") rohan = "Sent a voice note to Grandma";
   else if (rohanLast?.type === "checkin_safe") rohan = "Checked in: I'm safe";
-  else if (c.status === "CLOSED") rohan = "Checked in · all clear";
+  else if (c.status === "CLOSED") rohan = "All clear";
 
   return [
     { name: F.grandma, state: marthaState[c.status] },

@@ -326,7 +326,7 @@ export const ROLE_COMPONENTS: Record<GenRole, string[]> = {
   tv: ["BigMessage", "LiveTranscript", "RedFlagList", "EvidenceCard", "Receipt", "ActionButton", "VerdictBanner", "StepCountdown", "FamilyPresence"],
   "gma-phone": ["BigMessage", "ActionButton", "VerdictBanner", "FamilyPresence", "StepCountdown"],
   papa: ["BigMessage", "LiveTranscript", "RedFlagList", "ClaimCard", "EvidenceCard", "Receipt", "ActionButton", "CheckTask", "SimulatedLookup", "VerdictBanner", "CostMeter", "FamilyPresence"],
-  rohan: ["BigMessage", "ActionButton", "VoiceNoteButton", "VerdictBanner", "StepCountdown", "FamilyPresence"],
+  rohan: ["BigMessage", "VoiceNoteButton", "FamilyPresence"],
   ipad: ["BigMessage", "ClaimCard", "EvidenceCard", "Receipt", "VerdictBanner", "FamilyPresence", "Timeline", "ReportDraft", "CostMeter", "FrameCard"],
   frame: ["BigMessage", "FrameCard"],
 };

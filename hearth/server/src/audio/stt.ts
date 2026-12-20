@@ -30,6 +30,8 @@ export class SttService extends EventEmitter {
   }
 
   /** Called when the listener uploads an 8-second audio chunk. */
+  private sttGaveUpFor: string | null = null;
+
   async onChunk(buf: Buffer, mime: string): Promise<void> {
     this.chunks.push({ mime, bytes: buf.length, t: Date.now() });
     if (this.chunks.length > 240) this.chunks.shift();
@@ -42,6 +44,8 @@ export class SttService extends EventEmitter {
   async transcribeLatest(): Promise<boolean> {
     const c = store.case;
     if (!c || this.sttRunning || this.chunks.length === 0) return false;
+    // One honest attempt per case: if no Monid STT tool can be filled, don't retry (and re-log) every 24s.
+    if (this.sttGaveUpFor === c.id) return false;
     if (Date.now() - this.lastSttAt < 1500) return false;
     this.sttRunning = true;
     try {
@@ -51,7 +55,10 @@ export class SttService extends EventEmitter {
       };
       const outcome = await monidUtilityRun("stt", extra, c.id);
       this.lastSttAt = Date.now();
-      if (!outcome.ok) return false;
+      if (!outcome.ok) {
+        this.sttGaveUpFor = c.id;
+        return false;
+      }
 
       let segments: SttSegment[] = [];
       if (!live) {

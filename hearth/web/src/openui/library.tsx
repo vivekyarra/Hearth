@@ -455,7 +455,7 @@ const VoiceNoteButton = defineComponent({
           <span className="c-voice-mic" aria-hidden>
             🎙️
           </span>
-          I'm here — send a voice note
+          Record a voice note
         </button>
       </section>
     );

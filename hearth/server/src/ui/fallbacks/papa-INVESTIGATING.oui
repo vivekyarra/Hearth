@@ -1,10 +1,7 @@
-root = Screen("alert", [headline, verdict, transcript, flags, task, lookup, scamButton, claimIdentity, claimDebt, claimPayment, claimSecrecy, evOfficial, evContact, evReports, evAlerts, evLegit, callMom, callIrs, legitOne, legitTwo, cost, family])
+root = Screen("alert", [headline, task, lookup, scamButton, verdict, claimIdentity, claimDebt, claimPayment, claimSecrecy, evOfficial, evContact, evReports, evAlerts, evLegit, callMom, callIrs, legitOne, legitTwo, cost, family])
 headline = BigMessage("⚠ Mom is on a suspicious call right now", "Check the claim only you can check: does she owe {{amount}}?")
 verdict = VerdictBanner("INVESTIGATING", reasons)
 reasons = ["Hearth is checking the caller's claims."]
-transcript = LiveTranscript("transcript", ["gift cards", "arrest", "do not discuss", "IRS", "owe"])
-flags = RedFlagList(flagsList)
-flagsList = [{phrase: "IRS", kind: "authority"}]
 task = CheckTask("The caller says Mom owes {{amount}}. Check her IRS account.", steps, @BalanceChecked(0))
 steps = ["Open the IRS account lookup below (simulated for this demo)", "Compare the balance with what the caller claims", "Tell Hearth what you find"]
 lookup = SimulatedLookup("Check Mom's IRS account", "Balance due", "$0.00", "Simulated IRS account lookup — demo only. Not a real IRS system.")

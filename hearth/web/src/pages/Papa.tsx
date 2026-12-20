@@ -114,7 +114,9 @@ export function Papa() {
     );
   }
 
-  const c = hub.caseData;
+  // Before Hearth suspects anything (LISTENING), family phones stay on the calm standby screen.
+  const rawCase = hub.caseData;
+  const c = rawCase && rawCase.status !== "LISTENING" ? rawCase : null;
   const doc = docFor(c, "papa");
   const active = Boolean(c && c.status !== "CLOSED");
   const closed = c?.status === "CLOSED";
@@ -166,7 +168,6 @@ export function Papa() {
             <span className="papa-stat">
               Monid spend <strong>{formatCost(evidenceSpent)}</strong>
             </span>
-            <span className="papa-stat">Case {c.id}</span>
           </div>
         ) : null}
       </header>

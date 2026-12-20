@@ -31,7 +31,7 @@ const ROLE_TITLE: Record<GenRole, string> = {
   tv: "Martha's living-room TV (calm, big type, D-pad remote)",
   "gma-phone": "Martha's phone (one big idea, touch)",
   papa: "David's phone (his claim-check desk, touch)",
-  rohan: "Rohan's phone (one sentence, two buttons)",
+  rohan: "Rohan's phone (one sentence, one voice-note button)",
   ipad: "the family iPad board (shared case board)",
   frame: "the Uhale photo frame (one glanceable card, 15 words max)",
 };

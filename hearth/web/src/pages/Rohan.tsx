@@ -24,7 +24,9 @@ export function Rohan() {
     );
   }
 
-  const c = hub.caseData;
+  // Before Hearth suspects anything (LISTENING), family phones stay on the calm standby screen.
+  const rawCase = hub.caseData;
+  const c = rawCase && rawCase.status !== "LISTENING" ? rawCase : null;
   const doc = docFor(c, "rohan");
   const active = Boolean(c && c.status !== "CLOSED");
   const closed = c?.status === "CLOSED";
@@ -92,25 +94,9 @@ export function Rohan() {
             <strong>All clear. Grandma hung up — nothing was paid.</strong>
             <span>
               {notesSent > 0 ? `You sent ${notesSent} voice note${notesSent === 1 ? "" : "s"}. ` : ""}
-              {lastSent ? "Your last note played on her TV." : "Thank you for checking in."}
+              {lastSent ? "Your last note played on her TV." : ""}
             </span>
           </div>
-        </div>
-      ) : null}
-
-      {active && hub.status === "ok" ? (
-        <div className="rohan-dock" role="group" aria-label="Rohan's quick actions">
-          <button type="button" className="rohan-dock-mic" onClick={() => setSheetOpen(true)}>
-            <span aria-hidden>🎙️</span> I'm here — send a voice note
-          </button>
-          <button
-            type="button"
-            className={`rohan-dock-check${checkedIn ? " is-done" : ""}`}
-            disabled={checkedIn}
-            onClick={() => void hub.sendAction("checkin_safe")}
-          >
-            {checkedIn ? "✓ Checked in: I'm safe" : "Check in: I'm safe"}
-          </button>
         </div>
       ) : null}
 
