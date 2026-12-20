@@ -1,0 +1,5 @@
+root = Screen("safe", [headline, primaryButton, verdict])
+headline = BigMessage("Call the real IRS: 800-829-1040", "Hang up first. Hearth never tells you to pay.")
+primaryButton = ActionButton("I hung up", "safe", @EndCallConfirmed())
+verdict = VerdictBanner("SAFE_LEGIT", reasons)
+reasons = ["Your family confirmed through the real IRS number.", "Call the IRS yourself at 800-829-1040."]

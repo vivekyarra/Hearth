@@ -1,0 +1,6 @@
+root = Screen("safe", [headline, verdict, family])
+headline = BigMessage("You're safe. You did the right thing.", "You hung up. Nothing was paid.")
+verdict = VerdictBanner("CLOSED", reasons)
+reasons = ["You hung up. Nothing was paid."]
+family = FamilyPresence(members)
+members = [{name: "{{name}}", state: "Hung up · safe"}, {name: "{{papa}}", state: "Checked on Mom"}, {name: "{{rohan}}", state: "All clear"}]

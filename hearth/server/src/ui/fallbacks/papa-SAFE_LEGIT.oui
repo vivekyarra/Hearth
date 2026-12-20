@@ -1,0 +1,12 @@
+root = Screen("safe", [headline, verdict, callIrs, evContact, evLegit, family, cost])
+headline = BigMessage("Legitimate contact confirmed by your family", "Even so: call the IRS yourself at 800-829-1040. Hearth never tells you to pay.")
+verdict = VerdictBanner("SAFE_LEGIT", reasons)
+reasons = ["Papa marked it legitimate.", "The family confirmed through the real IRS number."]
+callIrs = ActionButton("Call the real IRS: 800-829-1040", "safe", @OpenUrl("tel:8008291040"))
+evContact = EvidenceCard("ev-real_contact", "The real IRS number is 800-829-1040", "IRS.gov", rContact)
+rContact = Receipt("Monid", 0, "live", "fixture-not-billed")
+evLegit = EvidenceCard("ev-legit_crosscheck", "Legit cross-check", "Brave Search", rLegit)
+rLegit = Receipt("Monid", 0, "live", "fixture-not-billed")
+family = FamilyPresence(members)
+members = [{name: "{{name}}", state: "Calling the real IRS"}, {name: "{{papa}}", state: "Confirmed via IRS"}, {name: "{{rohan}}", state: "Standing by"}]
+cost = CostMeter(0, 0.10, 10)

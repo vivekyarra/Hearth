@@ -1,0 +1,6 @@
+root = Screen("danger", [headline, countdown, primaryButton, verdict])
+headline = BigMessage("Hang up now.", "This call is a scam. Your family checked. Tap the red button after you hang up.")
+countdown = StepCountdown("Hang up now", 120)
+primaryButton = ActionButton("I hung up", "danger", @EndCallConfirmed())
+verdict = VerdictBanner("SCAM_CONFIRMED", reasons)
+reasons = ["Your family and the evidence confirm this is a scam."]

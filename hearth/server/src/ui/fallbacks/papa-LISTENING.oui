@@ -1,0 +1,10 @@
+root = Screen("calm", [headline, verdict, transcript, flags, family, cost])
+headline = BigMessage("Mom may be on a suspicious call", "Hearth is listening. Claims to check will appear here.")
+verdict = VerdictBanner("LISTENING", reasons)
+reasons = ["Hearth is listening to Mom's call."]
+transcript = LiveTranscript("transcript", ["gift cards", "arrest", "do not discuss", "IRS"])
+flags = RedFlagList(flagsList)
+flagsList = [{phrase: "IRS", kind: "authority"}]
+family = FamilyPresence(members)
+members = [{name: "{{name}}", state: "On the call"}, {name: "{{papa}}", state: "Standing by"}, {name: "{{rohan}}", state: "Standing by"}]
+cost = CostMeter(0, 0.10, 10)

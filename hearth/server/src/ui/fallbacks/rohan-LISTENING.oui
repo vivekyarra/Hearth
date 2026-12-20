@@ -1,0 +1,4 @@
+root = Screen("calm", [headline, family])
+headline = BigMessage("Grandma might be on a scam call", "Stay close. Hearth is listening to her call.")
+family = FamilyPresence(members)
+members = [{name: "{{name}}", state: "On the call"}, {name: "{{papa}}", state: "Standing by"}, {name: "{{rohan}}", state: "Standing by"}]

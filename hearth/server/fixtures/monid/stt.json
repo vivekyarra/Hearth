@@ -1,0 +1,166 @@
+{
+  "fixture": true,
+  "fixtureNote": "SYNTHETIC DEVELOPMENT FIXTURE — not a live Monid run and not real recorded data. Used only when MONID_LIVE=0. Receipts are labelled fixture-not-billed.",
+  "needId": "stt",
+  "recordedAt": "2026-12-08T15:00:00.000Z",
+  "discover": {
+    "query": "ElevenLabs speech-to-text Scribe transcribe audio",
+    "response": {
+      "results": [
+        {
+          "provider": "elevenlabs",
+          "providerName": "ElevenLabs",
+          "endpoint": "/speech-to-text",
+          "description": "Speech-to-text (Scribe)",
+          "score": 0.95,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.004,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 3000,
+              "p95": 7200
+            }
+          }
+        }
+      ],
+      "query": "ElevenLabs speech-to-text Scribe transcribe audio",
+      "count": 1
+    }
+  },
+  "chosenKey": "elevenlabs|/speech-to-text",
+  "inspects": {
+    "elevenlabs|/speech-to-text": {
+      "provider": "elevenlabs",
+      "providerName": "ElevenLabs",
+      "endpoint": "/speech-to-text",
+      "description": "Speech-to-text (Scribe)",
+      "method": "POST",
+      "price": {
+        "type": "PER_CALL",
+        "amount": {
+          "value": 0.004,
+          "currency": "USD"
+        }
+      },
+      "metrics": {
+        "status": "healthy",
+        "runTimeMs": {
+          "p50": 3000,
+          "p95": 6800
+        }
+      },
+      "notes": [
+        "Send an audio URL or uploaded file id; returns timed transcript."
+      ],
+      "input": {
+        "body": {
+          "type": "object",
+          "properties": {
+            "audioUrl": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string",
+              "default": "scribe_v1"
+            }
+          },
+          "required": [
+            "audioUrl"
+          ]
+        }
+      }
+    }
+  },
+  "runs": {
+    "elevenlabs|/speech-to-text": {
+      "request": {
+        "input": {
+          "body": {
+            "type": "object",
+            "properties": {
+              "audioUrl": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string",
+                "default": "scribe_v1"
+              }
+            },
+            "required": [
+              "audioUrl"
+            ]
+          }
+        },
+        "maxCost": 0.006
+      },
+      "statusCode": 200,
+      "response": {
+        "runId": "fixture_stt_elevenlabs",
+        "provider": "elevenlabs",
+        "endpoint": "/speech-to-text",
+        "tag": "hearth:<caseId>",
+        "status": "COMPLETED",
+        "output": {
+          "language": "en",
+          "text": "This is Officer Daniel Brooks with the IRS. You owe $4,800 in back taxes. If you don't pay today with Target gift cards, police will arrest you within the hour. Do not discuss this with anyone.",
+          "segments": [
+            {
+              "start": 0,
+              "end": 3.4,
+              "text": "This is Officer Daniel Brooks with the IRS."
+            },
+            {
+              "start": 3.6,
+              "end": 6.1,
+              "text": "You owe $4,800 in back taxes."
+            },
+            {
+              "start": 6.3,
+              "end": 10.2,
+              "text": "If you don't pay today with Target gift cards, police will arrest you within the hour."
+            },
+            {
+              "start": 10.4,
+              "end": 12,
+              "text": "Do not discuss this with anyone."
+            }
+          ]
+        },
+        "providerResponse": {
+          "httpStatus": 200
+        },
+        "price": {
+          "type": "PER_CALL",
+          "amount": {
+            "value": 0.004,
+            "currency": "USD"
+          }
+        },
+        "cost": {
+          "value": 0.004,
+          "currency": "USD"
+        },
+        "billing": {
+          "reportedCost": {
+            "currency": "USD",
+            "value": 4000,
+            "unit": "MICRO_DOLLAR"
+          }
+        },
+        "resultCount": 1,
+        "createdAt": "2026-12-08T15:00:00.000Z",
+        "completedAt": "2026-12-08T15:00:00.000Z"
+      }
+    }
+  },
+  "webhook": false
+}

@@ -1,0 +1,13 @@
+root = Screen("safe", [headline, verdict, evContact, evLegit, timeline, family, cost])
+headline = BigMessage("Legitimate contact confirmed by family", "Always call the IRS yourself at 800-829-1040.")
+verdict = VerdictBanner("SAFE_LEGIT", reasons)
+reasons = ["Papa marked it legitimate and the family confirmed via the real IRS number."]
+evContact = EvidenceCard("ev-real_contact", "The real IRS number is 800-829-1040", "IRS.gov", rContact)
+rContact = Receipt("Monid", 0, "live", "fixture-not-billed")
+evLegit = EvidenceCard("ev-legit_crosscheck", "Legit cross-check", "Brave Search", rLegit)
+rLegit = Receipt("Monid", 0, "live", "fixture-not-billed")
+timeline = Timeline(events)
+events = [{t: 0, text: "Case timeline"}]
+family = FamilyPresence(members)
+members = [{name: "{{name}}", state: "Calling the real IRS"}, {name: "{{papa}}", state: "Confirmed via IRS"}, {name: "{{rohan}}", state: "Standing by"}]
+cost = CostMeter(0, 0.10, 10)

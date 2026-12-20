@@ -1,0 +1,194 @@
+{
+  "fixture": true,
+  "fixtureNote": "SYNTHETIC DEVELOPMENT FIXTURE — not a live Monid run and not real recorded data. Used only when MONID_LIVE=0. Receipts are labelled fixture-not-billed.",
+  "needId": "number_check",
+  "recordedAt": "2026-12-08T15:00:00.000Z",
+  "discover": {
+    "query": "web search caller phone number scam reports",
+    "response": {
+      "results": [
+        {
+          "provider": "tavily",
+          "providerName": "Tavily",
+          "endpoint": "/search",
+          "description": "Web search for phone number reports",
+          "score": 0.87,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.003,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 1500,
+              "p95": 3600
+            }
+          }
+        },
+        {
+          "provider": "exa",
+          "providerName": "Exa",
+          "endpoint": "/search",
+          "description": "Semantic web search",
+          "score": 0.8,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.003,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 1900,
+              "p95": 4560
+            }
+          }
+        },
+        {
+          "provider": "brave-search",
+          "providerName": "Brave Search",
+          "endpoint": "/web/search",
+          "description": "Independent web index search",
+          "score": 0.78,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.002,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 1400,
+              "p95": 3360
+            }
+          }
+        }
+      ],
+      "query": "web search caller phone number scam reports",
+      "count": 3
+    }
+  },
+  "chosenKey": "tavily|/search",
+  "inspects": {
+    "tavily|/search": {
+      "provider": "tavily",
+      "providerName": "Tavily",
+      "endpoint": "/search",
+      "method": "POST",
+      "price": {
+        "type": "PER_CALL",
+        "amount": {
+          "value": 0.003,
+          "currency": "USD"
+        }
+      },
+      "metrics": {
+        "status": "healthy",
+        "runTimeMs": {
+          "p50": 1500,
+          "p95": 3600
+        }
+      },
+      "notes": [
+        "output.results[] may be empty when a number has no reports."
+      ],
+      "input": {
+        "body": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "max_results": {
+              "type": "number",
+              "default": 5
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    }
+  },
+  "runs": {
+    "tavily|/search": {
+      "request": {
+        "input": {
+          "body": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              },
+              "max_results": {
+                "type": "number",
+                "default": 5
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        },
+        "maxCost": 0.0045
+      },
+      "statusCode": 200,
+      "response": {
+        "runId": "fixture_number_check_tavily",
+        "provider": "tavily",
+        "endpoint": "/search",
+        "tag": "hearth:<caseId>",
+        "status": "COMPLETED",
+        "output": {
+          "results": []
+        },
+        "providerResponse": {
+          "httpStatus": 200
+        },
+        "price": {
+          "type": "PER_CALL",
+          "amount": {
+            "value": 0.003,
+            "currency": "USD"
+          }
+        },
+        "cost": {
+          "value": 0.003,
+          "currency": "USD"
+        },
+        "billing": {
+          "reportedCost": {
+            "currency": "USD",
+            "value": 3000,
+            "unit": "MICRO_DOLLAR"
+          }
+        },
+        "resultCount": 0,
+        "createdAt": "2026-12-08T15:00:00.000Z",
+        "completedAt": "2026-12-08T15:00:00.000Z"
+      }
+    }
+  },
+  "evidence": {
+    "summary": "No reports for this number — scammers rotate numbers. A clean number check does not make the call real.",
+    "sourceLabel": "Web search · no hits"
+  },
+  "webhook": true
+}

@@ -1,0 +1,17 @@
+root = Screen("alert", [headline, verdict, transcript, flags, family, ev1, ev2, ev3, ev4])
+headline = BigMessage("{{name}}, hold on. Family is checking.", "Please don't pay anything while we check.")
+verdict = VerdictBanner("INVESTIGATING", reasons)
+reasons = ["Hearth is checking the caller's claims right now."]
+transcript = LiveTranscript("transcript", ["gift cards", "arrest", "do not discuss", "IRS", "owe"])
+flags = RedFlagList(flagsList)
+flagsList = [{phrase: "IRS", kind: "authority"}]
+family = FamilyPresence(members)
+members = [{name: "{{name}}", state: "On the call"}, {name: "{{papa}}", state: "Checking claims"}, {name: "{{rohan}}", state: "Ready to help"}]
+ev1 = EvidenceCard("ev-official_rules", "Official IRS rules", "IRS.gov", r1)
+r1 = Receipt("Monid", 0, "live", "fixture-not-billed")
+ev2 = EvidenceCard("ev-real_contact", "The real IRS number", "IRS.gov", r2)
+r2 = Receipt("Monid", 0, "live", "fixture-not-billed")
+ev3 = EvidenceCard("ev-script_reports", "Known scam script", "Reddit", r3)
+r3 = Receipt("Monid", 0, "live", "fixture-not-billed")
+ev4 = EvidenceCard("ev-recent_alerts", "Recent alerts", "News", r4)
+r4 = Receipt("Monid", 0, "live", "fixture-not-billed")

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4b7c"/><stop offset=".55" stop-color="#f08a5d"/><stop offset="1" stop-color="#5b2f4a"/></linearGradient>
+    <linearGradient id="hoodie" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0663a"/><stop offset="1" stop-color="#9c3c22"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="380" cy="380" r="150" fill="#ffd28a" opacity=".75"/>
+  <path d="M0 800 Q 420 700 820 790 T 1600 780 V1000 H0Z" fill="#2a1f3a" opacity=".85"/>
+  <g transform="translate(860 555)">
+    <path d="M-240 460 Q -210 150 0 120 Q 210 150 240 460 Z" fill="url(#hoodie)"/>
+    <path d="M-90 128 Q 0 200 90 128 Q 40 100 0 104 Q -40 100 -90 128Z" fill="#b54b2b"/>
+    <circle cx="0" cy="-48" r="128" fill="#c98f66"/>
+    <path d="M-132 -62 Q -120 -215 0 -212 Q 120 -215 132 -62 Q 70 -120 0 -124 Q -70 -120 -132 -62Z" fill="#1f1714"/>
+    <circle cx="-44" cy="-52" r="11" fill="#1a110e"/><circle cx="44" cy="-52" r="11" fill="#1a110e"/>
+    <path d="M-42 4 Q 0 40 42 4" stroke="#1a110e" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M-118 250 L-100 420 M118 250 L100 420" stroke="#fff3e0" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(180 110)">
+    <text font-family="Georgia, serif" font-size="64" fill="#fff7ea" font-weight="700">Rohan</text>
+    <text y="52" font-family="system-ui, sans-serif" font-size="30" fill="#fff7ea" opacity=".85">Grandson · always nearby</text>
+  </g>
+  <text x="1570" y="965" text-anchor="end" font-family="system-ui, sans-serif" font-size="26" fill="#ffffff" opacity=".6">illustration · demo slideshow</text>
+</svg>

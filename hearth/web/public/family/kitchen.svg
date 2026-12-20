@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3c5"/><stop offset="1" stop-color="#d9b98f"/></linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a44"/><stop offset="1" stop-color="#5e3b24"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#wall)"/>
+  <rect x="180" y="150" width="420" height="330" rx="14" fill="#bfe0ea" stroke="#fffaf0" stroke-width="22"/>
+  <circle cx="320" cy="270" r="52" fill="#ffe08a"/>
+  <path d="M310 150 V480 M470 150 V480 M180 320 H600" stroke="#fffaf0" stroke-width="14"/>
+  <rect x="1000" y="190" width="360" height="250" rx="10" fill="#fff7e6" stroke="#7a5236" stroke-width="12"/>
+  <text x="1180" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="54" fill="#7a3b2e" font-weight="700">Home</text>
+  <text x="1180" y="390" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#7a3b2e">is where we look out for each other</text>
+  <rect x="0" y="720" width="1600" height="280" fill="url(#table)"/>
+  <ellipse cx="800" cy="720" rx="430" ry="52" fill="#b07a4c"/>
+  <rect x="640" y="560" width="120" height="140" rx="18" fill="#fff7ea"/>
+  <path d="M760 600 Q 820 610 760 640" stroke="#fff7ea" stroke-width="18" fill="none"/>
+  <rect x="640" y="536" width="120" height="28" rx="10" fill="#e0663a"/>
+  <rect x="900" y="600" width="180" height="110" rx="14" fill="#3e5c76"/>
+  <rect x="920" y="620" width="140" height="70" rx="8" fill="#cfe3f2" opacity=".8"/>
+  <text x="1570" y="965" text-anchor="end" font-family="system-ui, sans-serif" font-size="26" fill="#3a2a1c" opacity=".6">illustration · demo slideshow</text>
+</svg>

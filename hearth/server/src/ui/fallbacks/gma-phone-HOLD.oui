@@ -1,0 +1,6 @@
+root = Screen("alert", [headline, verdict, family])
+headline = BigMessage("Don't pay anything.", "No gift cards. No wires. No crypto. Hanging up is safe.")
+verdict = VerdictBanner("HOLD", reasons)
+reasons = ["Gift-card demand = HOLD.", "Family is checking the caller."]
+family = FamilyPresence(members)
+members = [{name: "{{papa}}", state: "Checking claims"}, {name: "{{rohan}}", state: "Ready to help"}]

@@ -1,0 +1,213 @@
+{
+  "fixture": true,
+  "fixtureNote": "SYNTHETIC DEVELOPMENT FIXTURE — not a live Monid run and not real recorded data. Used only when MONID_LIVE=0. Receipts are labelled fixture-not-billed.",
+  "needId": "real_contact",
+  "recordedAt": "2026-12-08T15:00:00.000Z",
+  "discover": {
+    "query": "Google Maps places search: IRS Taxpayer Assistance Center near Columbus, OH",
+    "response": {
+      "results": [
+        {
+          "provider": "google-maps",
+          "providerName": "Google Maps",
+          "endpoint": "/places/search",
+          "description": "Search places by text and location",
+          "score": 0.93,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.003,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 2100,
+              "p95": 5040
+            }
+          }
+        },
+        {
+          "provider": "foursquare",
+          "providerName": "Foursquare",
+          "endpoint": "/places/search",
+          "description": "Find nearby places",
+          "score": 0.8,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.004,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 1600,
+              "p95": 3840
+            }
+          }
+        },
+        {
+          "provider": "serpapi",
+          "providerName": "SerpApi",
+          "endpoint": "/maps",
+          "description": "Search Google Maps results",
+          "score": 0.86,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.005,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 1500,
+              "p95": 3600
+            }
+          }
+        }
+      ],
+      "query": "Google Maps places search: IRS Taxpayer Assistance Center near Columbus, OH",
+      "count": 3
+    }
+  },
+  "chosenKey": "google-maps|/places/search",
+  "inspects": {
+    "google-maps|/places/search": {
+      "provider": "google-maps",
+      "providerName": "Google Maps",
+      "endpoint": "/places/search",
+      "description": "Search places by text and location",
+      "method": "POST",
+      "price": {
+        "type": "PER_CALL",
+        "amount": {
+          "value": 0.003,
+          "currency": "USD"
+        }
+      },
+      "metrics": {
+        "status": "healthy",
+        "runTimeMs": {
+          "p50": 2100,
+          "p95": 5200
+        }
+      },
+      "notes": [
+        "output.places[].name, address, phone, hours"
+      ],
+      "input": {
+        "body": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "location": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "number",
+              "default": 3
+            }
+          },
+          "required": [
+            "query",
+            "location"
+          ]
+        }
+      }
+    }
+  },
+  "runs": {
+    "google-maps|/places/search": {
+      "request": {
+        "input": {
+          "body": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              },
+              "location": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "number",
+                "default": 3
+              }
+            },
+            "required": [
+              "query",
+              "location"
+            ]
+          }
+        },
+        "maxCost": 0.0045
+      },
+      "statusCode": 200,
+      "response": {
+        "runId": "fixture_real_contact_google-maps",
+        "provider": "google-maps",
+        "endpoint": "/places/search",
+        "tag": "hearth:<caseId>",
+        "status": "COMPLETED",
+        "output": {
+          "places": [
+            {
+              "name": "IRS Taxpayer Assistance Center — Columbus",
+              "address": "200 N High St, Columbus, OH 43215",
+              "phone": "+1 844-545-5640",
+              "hours": "Mon–Fri 8:30 AM–4:30 PM (appointment required)",
+              "mapsUrl": "https://www.google.com/maps/search/IRS+Taxpayer+Assistance+Center+Columbus+OH"
+            }
+          ]
+        },
+        "providerResponse": {
+          "httpStatus": 200
+        },
+        "price": {
+          "type": "PER_CALL",
+          "amount": {
+            "value": 0.003,
+            "currency": "USD"
+          }
+        },
+        "cost": {
+          "value": 0.003,
+          "currency": "USD"
+        },
+        "billing": {
+          "reportedCost": {
+            "currency": "USD",
+            "value": 3000,
+            "unit": "MICRO_DOLLAR"
+          }
+        },
+        "resultCount": 1,
+        "createdAt": "2026-12-08T15:00:00.000Z",
+        "completedAt": "2026-12-08T15:00:00.000Z"
+      }
+    }
+  },
+  "evidence": {
+    "summary": "The real IRS number is 800-829-1040. Nearest IRS Taxpayer Assistance Center: 200 N High St, Columbus, OH 43215 · 844-545-5640 (appointment required).",
+    "sourceUrl": "https://www.irs.gov/help/contact-your-local-irs-office",
+    "sourceLabel": "IRS.gov · Contact your local IRS office",
+    "quote": "IRS Taxpayer Assistance Center — Columbus · 200 N High St, Columbus, OH 43215"
+  },
+  "webhook": true
+}

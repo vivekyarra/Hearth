@@ -1,0 +1,2 @@
+root = Screen("safe", [card])
+card = FrameCard("The IRS writes letters. It never calls.", "You're safe. Nothing was paid.", "Hearth · your family checked")

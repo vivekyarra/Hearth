@@ -1,0 +1,2 @@
+root = Screen("calm", [card])
+card = FrameCard("{{weatherHeadline}}", "{{weatherBody}}", "Hearth · Scam Weather this week")

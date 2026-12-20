@@ -1,0 +1,7 @@
+root = Screen("calm", [headline, transcript, flags, family])
+headline = BigMessage("{{name}}, let's pause. Don't pay anything.", "Hearth is listening with you. Nothing is decided yet.", "{{lang}}")
+transcript = LiveTranscript("transcript", ["gift cards", "arrest", "do not discuss", "IRS", "owe"])
+flags = RedFlagList(flagsList)
+flagsList = [{phrase: "IRS", kind: "authority"}, {phrase: "owe", kind: "urgency"}]
+family = FamilyPresence(members)
+members = [{name: "{{name}}", state: "On the call"}, {name: "{{papa}}", state: "Standing by"}, {name: "{{rohan}}", state: "Standing by"}]

@@ -1,0 +1,9 @@
+root = Screen("safe", [headline, verdict, evOfficial, evReports, cost])
+headline = BigMessage("Call ended. Mom is safe.", "Nothing was paid. You can file the report from the family iPad.")
+verdict = VerdictBanner("CLOSED", reasons)
+reasons = ["Mom hung up. Nothing was paid."]
+evOfficial = EvidenceCard("ev-official_rules", "The IRS never asks for gift cards", "IRS.gov", rOfficial)
+rOfficial = Receipt("Monid", 0, "live", "fixture-not-billed")
+evReports = EvidenceCard("ev-script_reports", "Known scam script reports", "Reddit", rReports)
+rReports = Receipt("Monid", 0, "live", "fixture-not-billed")
+cost = CostMeter(0, 0.10, 10)

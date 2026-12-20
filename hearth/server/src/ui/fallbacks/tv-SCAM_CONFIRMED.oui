@@ -1,0 +1,12 @@
+root = Screen("danger", [headline, verdict, countdown, ev1, ev2, family, transcript])
+headline = BigMessage("HANG UP NOW", "This is a scam. Your family checked.")
+verdict = VerdictBanner("SCAM_CONFIRMED", reasons)
+reasons = ["Your family checked the claims and confirmed this is a scam."]
+countdown = StepCountdown("Hang up now", 120)
+ev1 = EvidenceCard("ev-official_rules", "The IRS never asks for gift cards or threatens arrest", "IRS.gov", r1)
+r1 = Receipt("Monid", 0, "live", "fixture-not-billed")
+ev2 = EvidenceCard("ev-script_reports", "This is a known scam script", "Reddit", r2)
+r2 = Receipt("Monid", 0, "live", "fixture-not-billed")
+family = FamilyPresence(members)
+members = [{name: "{{name}}", state: "Told to hang up"}, {name: "{{papa}}", state: "Says it's a scam"}, {name: "{{rohan}}", state: "Sent a voice note"}]
+transcript = LiveTranscript("transcript", ["gift cards", "Target", "arrest", "do not discuss"])

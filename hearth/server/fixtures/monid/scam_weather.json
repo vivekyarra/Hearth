@@ -1,0 +1,207 @@
+{
+  "fixture": true,
+  "fixtureNote": "SYNTHETIC DEVELOPMENT FIXTURE — not a live Monid run and not real recorded data. Used only when MONID_LIVE=0. Receipts are labelled fixture-not-billed.",
+  "needId": "scam_weather",
+  "recordedAt": "2026-12-08T15:00:00.000Z",
+  "discover": {
+    "query": "new phone scams targeting seniors this week: news and Reddit",
+    "response": {
+      "results": [
+        {
+          "provider": "exa",
+          "providerName": "Exa",
+          "endpoint": "/search",
+          "description": "Semantic web search with news filter",
+          "score": 0.93,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.003,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 1900,
+              "p95": 4560
+            }
+          }
+        },
+        {
+          "provider": "scrapecreators",
+          "providerName": "ScrapeCreators",
+          "endpoint": "/reddit/search",
+          "description": "Search Reddit posts by query",
+          "score": 0.9,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.0035,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 2600,
+              "p95": 6240
+            }
+          }
+        }
+      ],
+      "query": "new phone scams targeting seniors this week: news and Reddit",
+      "count": 2
+    }
+  },
+  "chosenKey": "exa|/search",
+  "inspects": {
+    "exa|/search": {
+      "provider": "exa",
+      "providerName": "Exa",
+      "endpoint": "/search",
+      "description": "Semantic web search with news filter",
+      "method": "POST",
+      "price": {
+        "type": "PER_CALL",
+        "amount": {
+          "value": 0.003,
+          "currency": "USD"
+        }
+      },
+      "metrics": {
+        "status": "healthy",
+        "runTimeMs": {
+          "p50": 1900,
+          "p95": 4400
+        }
+      },
+      "notes": [
+        "output.results[] has title, url, publishedDate, text."
+      ],
+      "input": {
+        "body": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "category": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    }
+  },
+  "runs": {
+    "exa|/search": {
+      "request": {
+        "input": {
+          "body": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        },
+        "maxCost": 0.0045
+      },
+      "statusCode": 200,
+      "response": {
+        "runId": "fixture_scam_weather_exa",
+        "provider": "exa",
+        "endpoint": "/search",
+        "tag": "hearth:<caseId>",
+        "status": "COMPLETED",
+        "output": {
+          "results": [
+            {
+              "title": "FTC: gift-card scam losses climb again this holiday season",
+              "url": "https://www.ftc.gov/news-events/news/press-releases/gift-card-scams-holiday",
+              "publishedDate": "2026-12-14",
+              "author": "FTC",
+              "text": "Scammers ask for gift cards because they are hard to reverse."
+            },
+            {
+              "title": "New 'grandparent emergency' calls use AI voice clones",
+              "url": "https://www.aarp.org/money/scams-fraud/grandparent-scam-ai-voice",
+              "publishedDate": "2026-12-12",
+              "author": "AARP",
+              "text": "Families report calls from a voice that sounds like a grandchild in trouble."
+            },
+            {
+              "title": "Reddit r/Scams weekly roundup: fake toll texts and IRS calls",
+              "url": "https://www.reddit.com/r/Scams/comments/fixture_weekly/",
+              "publishedDate": "2026-12-13",
+              "author": "r/Scams",
+              "text": "This week: unpaid toll texts, fake IRS officers, and refund scams."
+            }
+          ]
+        },
+        "providerResponse": {
+          "httpStatus": 200
+        },
+        "price": {
+          "type": "PER_CALL",
+          "amount": {
+            "value": 0.003,
+            "currency": "USD"
+          }
+        },
+        "cost": {
+          "value": 0.003,
+          "currency": "USD"
+        },
+        "billing": {
+          "reportedCost": {
+            "currency": "USD",
+            "value": 3000,
+            "unit": "MICRO_DOLLAR"
+          }
+        },
+        "resultCount": 1,
+        "createdAt": "2026-12-08T15:00:00.000Z",
+        "completedAt": "2026-12-08T15:00:00.000Z"
+      }
+    }
+  },
+  "evidence": {
+    "summary": "This week's Scam Weather: gift-card scams are rising this holiday season, AI voice-clone 'grandparent emergency' calls are spreading, and fake toll texts and IRS calls dominate Reddit reports.",
+    "sources": [
+      {
+        "title": "FTC: gift-card scam losses climb again this holiday season",
+        "url": "https://www.ftc.gov/news-events/news/press-releases/gift-card-scams-holiday",
+        "outlet": "FTC"
+      },
+      {
+        "title": "New 'grandparent emergency' calls use AI voice clones",
+        "url": "https://www.aarp.org/money/scams-fraud/grandparent-scam-ai-voice",
+        "outlet": "AARP"
+      },
+      {
+        "title": "Reddit r/Scams weekly roundup: fake toll texts and IRS calls",
+        "url": "https://www.reddit.com/r/Scams/comments/fixture_weekly/",
+        "outlet": "r/Scams"
+      }
+    ]
+  },
+  "webhook": false
+}

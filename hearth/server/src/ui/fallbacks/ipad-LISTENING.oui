@@ -1,0 +1,9 @@
+root = Screen("calm", [headline, verdict, timeline, family, cost])
+headline = BigMessage("Family board", "Hearth is listening to {{name}}'s call. Claims and evidence will appear here.")
+verdict = VerdictBanner("LISTENING", reasons)
+reasons = ["Hearth is listening."]
+timeline = Timeline(events)
+events = [{t: 0, text: "Hearth is listening"}]
+family = FamilyPresence(members)
+members = [{name: "{{name}}", state: "On the call"}, {name: "{{papa}}", state: "Standing by"}, {name: "{{rohan}}", state: "Standing by"}]
+cost = CostMeter(0, 0.10, 10)

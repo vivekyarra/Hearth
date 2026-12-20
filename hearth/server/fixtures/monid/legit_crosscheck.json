@@ -1,0 +1,210 @@
+{
+  "fixture": true,
+  "fixtureNote": "SYNTHETIC DEVELOPMENT FIXTURE — not a live Monid run and not real recorded data. Used only when MONID_LIVE=0. Receipts are labelled fixture-not-billed.",
+  "needId": "legit_crosscheck",
+  "recordedAt": "2026-12-08T15:00:00.000Z",
+  "discover": {
+    "query": "is this a legitimate IRS contact? official IRS phone call policy",
+    "response": {
+      "results": [
+        {
+          "provider": "brave-search",
+          "providerName": "Brave Search",
+          "endpoint": "/web/search",
+          "description": "Independent web index search",
+          "score": 0.9,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.002,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 1400,
+              "p95": 3360
+            }
+          }
+        },
+        {
+          "provider": "exa",
+          "providerName": "Exa",
+          "endpoint": "/search",
+          "description": "Semantic web search",
+          "score": 0.86,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.003,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 1900,
+              "p95": 4560
+            }
+          }
+        },
+        {
+          "provider": "tavily",
+          "providerName": "Tavily",
+          "endpoint": "/search",
+          "description": "Web search for AI agents",
+          "score": 0.84,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.003,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 1500,
+              "p95": 3600
+            }
+          }
+        }
+      ],
+      "query": "is this a legitimate IRS contact? official IRS phone call policy",
+      "count": 3
+    }
+  },
+  "chosenKey": "brave-search|/web/search",
+  "inspects": {
+    "brave-search|/web/search": {
+      "provider": "brave-search",
+      "providerName": "Brave Search",
+      "endpoint": "/web/search",
+      "description": "Independent web index search",
+      "method": "POST",
+      "price": {
+        "type": "PER_CALL",
+        "amount": {
+          "value": 0.002,
+          "currency": "USD"
+        }
+      },
+      "metrics": {
+        "status": "healthy",
+        "runTimeMs": {
+          "p50": 1400,
+          "p95": 3300
+        }
+      },
+      "notes": [
+        "output.web.results[] has title, url, description."
+      ],
+      "input": {
+        "body": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            },
+            "count": {
+              "type": "number",
+              "default": 5
+            }
+          },
+          "required": [
+            "q"
+          ]
+        }
+      }
+    }
+  },
+  "runs": {
+    "brave-search|/web/search": {
+      "request": {
+        "input": {
+          "body": {
+            "type": "object",
+            "properties": {
+              "q": {
+                "type": "string"
+              },
+              "count": {
+                "type": "number",
+                "default": 5
+              }
+            },
+            "required": [
+              "q"
+            ]
+          }
+        },
+        "maxCost": 0.003
+      },
+      "statusCode": 200,
+      "response": {
+        "runId": "fixture_legit_crosscheck_brave-search",
+        "provider": "brave-search",
+        "endpoint": "/web/search",
+        "tag": "hearth:<caseId>",
+        "status": "COMPLETED",
+        "output": {
+          "web": {
+            "results": [
+              {
+                "title": "How Does the IRS Contact Taxpayers? | Internal Revenue Service",
+                "url": "https://www.irs.gov/newsroom/how-does-the-irs-contact-taxpayers",
+                "description": "The IRS generally first contacts people by mail about a tax bill — not by phone, email or social media."
+              },
+              {
+                "title": "IRS impersonation scams | FTC Consumer Advice",
+                "url": "https://consumer.ftc.gov/articles/irs-impersonation-scams",
+                "description": "Scammers call posing as IRS agents and demand gift cards. The real IRS does not."
+              }
+            ]
+          }
+        },
+        "providerResponse": {
+          "httpStatus": 200
+        },
+        "price": {
+          "type": "PER_CALL",
+          "amount": {
+            "value": 0.002,
+            "currency": "USD"
+          }
+        },
+        "cost": {
+          "value": 0.002,
+          "currency": "USD"
+        },
+        "billing": {
+          "reportedCost": {
+            "currency": "USD",
+            "value": 2000,
+            "unit": "MICRO_DOLLAR"
+          }
+        },
+        "resultCount": 1,
+        "createdAt": "2026-12-08T15:00:00.000Z",
+        "completedAt": "2026-12-08T15:00:00.000Z"
+      }
+    }
+  },
+  "evidence": {
+    "summary": "No evidence this is a real IRS contact. The IRS generally contacts people by mail first, and it never demands gift cards by phone.",
+    "sourceUrl": "https://www.irs.gov/newsroom/how-does-the-irs-contact-taxpayers",
+    "sourceLabel": "IRS.gov · How does the IRS contact taxpayers?",
+    "quote": "The IRS generally first contacts people by mail about a tax bill — not by phone, email or social media."
+  },
+  "webhook": true
+}

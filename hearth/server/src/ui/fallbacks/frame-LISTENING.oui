@@ -1,0 +1,2 @@
+root = Screen("calm", [card])
+card = FrameCard("Hearth is listening with you", "You are not alone. Don't pay anything yet.", "Your family is standing by")

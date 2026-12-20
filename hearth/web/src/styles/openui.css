@@ -1,0 +1,1160 @@
+/* ==========================================================================
+   Hearth — OpenUI component skins + the four Screen tones
+   Everything inside `.hearth-screen` is sized in `em`, so a host page can
+   rescale the whole screen by changing one font-size (TV = 30px, frame = 22px…).
+   ========================================================================== */
+
+.hr-shell {
+  position: relative;
+}
+.hr-live-chip {
+  position: absolute;
+  top: 0.7em;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  background: rgba(14, 26, 43, 0.82);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.35em 0.8em;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  z-index: 5;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hearth-screen {
+  --h-bg: #0f2a33;
+  --h-bg2: #16414d;
+  --h-fg: #f2fbfa;
+  --h-sub: rgba(242, 251, 250, 0.76);
+  --h-card: rgba(255, 255, 255, 0.08);
+  --h-card-2: rgba(255, 255, 255, 0.13);
+  --h-line: rgba(255, 255, 255, 0.18);
+  --h-accent: #7fe3d4;
+  --h-accent-fg: #052a2c;
+  --h-good: #86efac;
+  --h-warn: #fcd34d;
+  --h-bad: #fca5a5;
+  --h-radius: 0.95em;
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--h-fg);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(255, 255, 255, 0.1) 0%, transparent 55%),
+    linear-gradient(160deg, var(--h-bg), var(--h-bg2));
+  padding: 1.15em 1.2em 1.3em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85em;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hearth-screen.tone-alert {
+  --h-bg: #412100;
+  --h-bg2: #7a3c05;
+  --h-fg: #fff8ee;
+  --h-sub: rgba(255, 248, 238, 0.82);
+  --h-card: rgba(255, 255, 255, 0.1);
+  --h-card-2: rgba(255, 255, 255, 0.16);
+  --h-line: rgba(255, 255, 255, 0.22);
+  --h-accent: #ffd166;
+  --h-accent-fg: #3d2100;
+  --h-warn: #ffe08a;
+}
+.hearth-screen.tone-danger {
+  --h-bg: #560b08;
+  --h-bg2: #9a1b12;
+  --h-fg: #fff5f3;
+  --h-sub: rgba(255, 245, 243, 0.82);
+  --h-card: rgba(255, 255, 255, 0.1);
+  --h-card-2: rgba(255, 255, 255, 0.16);
+  --h-line: rgba(255, 255, 255, 0.22);
+  --h-accent: #ffd166;
+  --h-accent-fg: #4a0d08;
+  --h-bad: #fecaca;
+}
+.hearth-screen.tone-safe {
+  --h-bg: #0a3520;
+  --h-bg2: #155c38;
+  --h-fg: #f2fbf5;
+  --h-sub: rgba(242, 251, 245, 0.8);
+  --h-card: rgba(255, 255, 255, 0.09);
+  --h-card-2: rgba(255, 255, 255, 0.15);
+  --h-line: rgba(255, 255, 255, 0.2);
+  --h-accent: #a7f3c4;
+  --h-accent-fg: #06351c;
+}
+.hearth-screen > * {
+  min-width: 0;
+}
+.hearth-screen .c-muted {
+  color: var(--h-sub);
+  font-size: 0.92em;
+}
+.hearth-screen mark.hl {
+  background: rgba(255, 209, 102, 0.32);
+  color: inherit;
+  border-bottom: 0.14em solid var(--h-accent);
+  border-radius: 0.15em;
+  padding: 0 0.08em;
+}
+
+/* BigMessage ------------------------------------------------------------------ */
+.c-bigmsg {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+.c-bigmsg-title {
+  margin: 0;
+  font-size: 2.05em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  color: var(--h-fg);
+  text-wrap: balance;
+}
+.c-bigmsg-sub {
+  margin: 0;
+  font-size: 1.12em;
+  line-height: 1.4;
+  color: var(--h-sub);
+  text-wrap: pretty;
+}
+
+/* LiveTranscript -------------------------------------------------------------- */
+.c-transcript {
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  border-radius: var(--h-radius);
+  padding: 0.8em 0.95em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+.c-transcript-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 0.78em;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--h-sub);
+}
+.c-transcript-src {
+  margin-left: auto;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+.c-transcript-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32em;
+}
+.c-seg {
+  margin: 0;
+  font-size: 1.06em;
+  line-height: 1.45;
+  color: var(--h-fg);
+}
+.c-seg-live {
+  color: var(--h-sub);
+  font-style: italic;
+}
+.c-seg-live::after {
+  content: "▍";
+  margin-left: 0.1em;
+  animation: pulse 0.9s ease-in-out infinite;
+}
+.c-seg-badge {
+  display: inline-block;
+  margin-left: 0.45em;
+  vertical-align: middle;
+  font-size: 0.62em;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--h-accent);
+  color: var(--h-accent-fg);
+  padding: 0.15em 0.5em;
+  border-radius: 999px;
+}
+
+/* RedFlagList ----------------------------------------------------------------- */
+.c-flags {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+.c-flags-head,
+.c-presence-head,
+.c-timeline-head,
+.c-monidtl-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.8em;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--h-sub);
+}
+.c-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.7em;
+  height: 1.7em;
+  padding: 0 0.4em;
+  border-radius: 999px;
+  background: var(--h-card-2);
+  color: var(--h-fg);
+  font-size: 0.9em;
+  letter-spacing: 0;
+}
+.c-flags-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+.c-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.32em 0.7em;
+  border-radius: 999px;
+  background: var(--h-card-2);
+  border: 1px solid var(--h-line);
+  font-size: 0.88em;
+  font-weight: 700;
+}
+.c-flag.fk-payment {
+  background: rgba(255, 138, 61, 0.28);
+  border-color: rgba(255, 179, 107, 0.65);
+}
+.c-flag-kind {
+  font-weight: 600;
+  font-size: 0.86em;
+  color: var(--h-sub);
+}
+
+/* ClaimCard ------------------------------------------------------------------- */
+.c-claim {
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  border-left: 0.3em solid var(--h-line);
+  border-radius: var(--h-radius);
+  padding: 0.75em 0.9em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+.c-claim.cs-contradicted {
+  border-left-color: #86efac;
+}
+.c-claim.cs-supported {
+  border-left-color: #fca5a5;
+}
+.c-claim.cs-checking {
+  border-left-color: #93c5fd;
+}
+.c-claim.cs-unverifiable {
+  border-left-color: #fcd34d;
+}
+.c-claim-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+}
+.c-claim-label {
+  font-size: 0.72em;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--h-sub);
+}
+.c-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  border-radius: 999px;
+  padding: 0.22em 0.65em;
+  font-size: 0.76em;
+  font-weight: 800;
+  white-space: nowrap;
+  background: var(--h-card-2);
+  color: var(--h-fg);
+}
+.c-status-pill.st-contradicted {
+  background: #bbf7d0;
+  color: #14532d;
+}
+.c-status-pill.st-supported {
+  background: #fecaca;
+  color: #7f1d1d;
+}
+.c-status-pill.st-checking {
+  background: #bfdbfe;
+  color: #1e3a8a;
+}
+.c-status-pill.st-unverifiable {
+  background: #fde68a;
+  color: #713f12;
+}
+.c-claim-text {
+  margin: 0;
+  font-size: 1.08em;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--h-fg);
+  text-wrap: pretty;
+}
+.c-claim-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4em;
+  font-size: 0.8em;
+  color: var(--h-sub);
+}
+.c-claim-by {
+  font-weight: 700;
+  color: var(--h-fg);
+  opacity: 0.9;
+}
+
+/* EvidenceCard + Receipt ------------------------------------------------------ */
+.c-evidence {
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  border-radius: var(--h-radius);
+  padding: 0.8em 0.9em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+.c-evidence.is-fixture {
+  border-style: dashed;
+}
+.c-evidence-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+.c-evidence-label {
+  font-size: 0.72em;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--h-sub);
+}
+.c-fixture-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.22em 0.62em;
+  font-size: 0.68em;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: #fde68a;
+  color: #5b3a00;
+  border: 1px dashed rgba(91, 58, 0, 0.55);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.c-evidence-summary {
+  margin: 0;
+  font-size: 1.04em;
+  line-height: 1.42;
+  font-weight: 600;
+  color: var(--h-fg);
+  text-wrap: pretty;
+}
+.c-evidence-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 0.8em;
+}
+.c-source,
+.c-source-link {
+  color: var(--h-sub);
+  overflow-wrap: anywhere;
+}
+.c-source-link {
+  color: var(--h-accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.c-tag {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--h-card-2);
+  padding: 0.12em 0.45em;
+  border-radius: 0.4em;
+  color: var(--h-sub);
+}
+.c-receipt {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--h-line);
+  border-radius: 0.7em;
+  padding: 0.45em 0.65em;
+  font-size: 0.84em;
+}
+.c-receipt.is-fixture {
+  background: rgba(253, 230, 138, 0.12);
+  border-style: dashed;
+}
+.c-receipt-icon {
+  font-size: 1.1em;
+}
+.c-receipt-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.c-receipt-main strong {
+  font-size: 0.95em;
+}
+.c-receipt-run {
+  font-family: var(--mono);
+  font-size: 0.74em;
+  color: var(--h-sub);
+  overflow-wrap: anywhere;
+}
+.c-receipt-cost {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.c-receipt-state {
+  font-size: 0.78em;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.2em 0.55em;
+  background: var(--h-card-2);
+  color: var(--h-sub);
+  white-space: nowrap;
+}
+.c-receipt.rs-billed .c-receipt-state {
+  background: #bbf7d0;
+  color: #14532d;
+}
+.c-receipt.rs-fixture-not-billed .c-receipt-state {
+  background: #fde68a;
+  color: #5b3a00;
+}
+.c-receipt.rs-timeout-may-have-charged .c-receipt-state {
+  background: #fecaca;
+  color: #7f1d1d;
+}
+.c-receipt.rs-pending .c-receipt-state {
+  background: #bfdbfe;
+  color: #1e3a8a;
+}
+
+/* ActionButton ---------------------------------------------------------------- */
+.c-action {
+  appearance: none;
+  border: 0;
+  border-radius: 0.95em;
+  padding: 0.95em 1.2em;
+  font-size: 1.25em;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  min-height: 2.9em;
+  width: 100%;
+  transition:
+    transform 0.12s ease,
+    filter 0.12s ease;
+  box-shadow: 0 0.35em 0.9em rgba(0, 0, 0, 0.22);
+  color: #fff;
+}
+.c-action:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.c-action:active:not(:disabled) {
+  transform: translateY(0);
+}
+.c-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.c-action-primary {
+  background: linear-gradient(145deg, #ffb063, #e0601f);
+  color: #2f1500;
+}
+.c-action-danger {
+  background: linear-gradient(145deg, #ef4a3e, #b01c14);
+  color: #fff;
+  font-size: 1.45em;
+}
+.c-action-safe {
+  background: linear-gradient(145deg, #34b566, #14683a);
+  color: #fff;
+}
+
+/* CheckTask ------------------------------------------------------------------- */
+.c-task {
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  border-radius: var(--h-radius);
+  padding: 0.85em 0.95em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+}
+.c-task.is-done {
+  background: rgba(134, 239, 172, 0.14);
+  border-color: rgba(134, 239, 172, 0.5);
+}
+.c-task-label {
+  font-size: 0.72em;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--h-accent);
+}
+.c-task-title {
+  margin: 0.2em 0 0;
+  font-size: 1.28em;
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--h-fg);
+}
+.c-task-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38em;
+}
+.c-task-steps li {
+  display: flex;
+  gap: 0.55em;
+  align-items: flex-start;
+  font-size: 0.96em;
+  line-height: 1.4;
+  color: var(--h-fg);
+}
+.c-task-num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.65em;
+  height: 1.65em;
+  border-radius: 50%;
+  background: var(--h-card-2);
+  font-size: 0.82em;
+  font-weight: 800;
+  margin-top: 0.05em;
+}
+.c-task-done {
+  appearance: none;
+  border: 0;
+  border-radius: 0.8em;
+  padding: 0.8em 1em;
+  font-size: 1.05em;
+  font-weight: 800;
+  cursor: pointer;
+  background: var(--h-accent);
+  color: var(--h-accent-fg);
+}
+.c-task-done:active {
+  transform: translateY(1px);
+}
+
+/* SimulatedLookup ------------------------------------------------------------- */
+.c-lookup {
+  position: relative;
+  border-radius: var(--h-radius);
+  padding: 1em 0.95em 0.85em;
+  background: #fff;
+  color: #14202e;
+  border: 2px dashed #b45309;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  overflow: hidden;
+}
+.c-lookup-ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #b45309;
+  color: #fff;
+  font-size: 0.68em;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0.3em 0.4em;
+}
+.c-lookup-title {
+  margin: 0.9em 0 0;
+  font-size: 1.05em;
+  font-weight: 800;
+  color: #14202e;
+}
+.c-lookup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7em;
+  flex-wrap: wrap;
+}
+.c-lookup-label {
+  font-size: 0.9em;
+  font-weight: 700;
+  color: #4a5568;
+}
+.c-lookup-value {
+  font-size: 1.35em;
+  font-weight: 900;
+  color: #14532d;
+  font-variant-numeric: tabular-nums;
+}
+.c-lookup-reveal {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55em 1em;
+  font-size: 0.95em;
+  font-weight: 800;
+  background: #14202e;
+  color: #fff;
+  cursor: pointer;
+}
+.c-lookup-disclaimer {
+  margin: 0;
+  font-size: 0.74em;
+  line-height: 1.4;
+  color: #5c6c7e;
+}
+
+/* VoiceNoteButton ------------------------------------------------------------- */
+.c-voice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  border-radius: var(--h-radius);
+  padding: 0.9em;
+}
+.c-voice-prompt {
+  margin: 0;
+  font-size: 1.08em;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--h-fg);
+}
+.c-voice-btn {
+  appearance: none;
+  border: 0;
+  border-radius: 0.95em;
+  min-height: 3.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.85em 1em;
+  font-size: 1.22em;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(145deg, #7c5cff, #4f46e5);
+  cursor: pointer;
+  box-shadow: 0 0.35em 0.9em rgba(20, 16, 80, 0.3);
+}
+.c-voice-btn:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+.c-voice-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.c-voice-mic {
+  font-size: 1.15em;
+}
+
+/* VerdictBanner --------------------------------------------------------------- */
+.c-verdict {
+  border-radius: var(--h-radius);
+  padding: 0.8em 0.95em;
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+.c-verdict.vs-danger,
+.c-verdict.vs-scam {
+  background: rgba(254, 202, 202, 0.16);
+  border-color: rgba(254, 202, 202, 0.45);
+}
+.c-verdict.vs-hold {
+  background: rgba(253, 230, 138, 0.16);
+  border-color: rgba(253, 230, 138, 0.45);
+}
+.c-verdict.vs-safe,
+.c-verdict.vs-closed {
+  background: rgba(134, 239, 172, 0.14);
+  border-color: rgba(134, 239, 172, 0.42);
+}
+.c-verdict-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+  flex-wrap: wrap;
+}
+.c-verdict-kicker {
+  font-size: 0.72em;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--h-sub);
+}
+.c-verdict-reasons {
+  margin: 0;
+  padding-left: 1.1em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22em;
+  font-size: 0.95em;
+  line-height: 1.4;
+  color: var(--h-fg);
+}
+
+/* StepCountdown --------------------------------------------------------------- */
+.c-countdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  border-radius: var(--h-radius);
+  padding: 0.7em 0.9em;
+}
+.c-countdown-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6em;
+}
+.c-countdown-label {
+  font-size: 0.95em;
+  font-weight: 800;
+}
+.c-countdown-time {
+  font-size: 1.45em;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--h-accent);
+}
+.c-countdown.is-done .c-countdown-time {
+  color: var(--h-bad);
+}
+.c-countdown-bar {
+  height: 0.5em;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+.c-countdown-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--h-accent);
+  transition: width 0.9s linear;
+}
+
+/* FamilyPresence -------------------------------------------------------------- */
+.c-presence {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+.c-presence-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+.c-person {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  border-radius: 0.8em;
+  padding: 0.45em 0.65em;
+}
+.c-person-avatar {
+  flex: none;
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.95em;
+  background: var(--h-card-2);
+  color: var(--h-fg);
+}
+.c-person.p-grandma .c-person-avatar {
+  background: #ffb063;
+  color: #3a1a00;
+}
+.c-person.p-papa .c-person-avatar {
+  background: #93c5fd;
+  color: #102a56;
+}
+.c-person.p-rohan .c-person-avatar {
+  background: #c4b5fd;
+  color: #2a1a66;
+}
+.c-person-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+.c-person-text strong {
+  font-size: 0.95em;
+}
+.c-person-text span {
+  font-size: 0.82em;
+  color: var(--h-sub);
+}
+
+/* Timeline -------------------------------------------------------------------- */
+.c-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+.c-timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 0.9em;
+  border-left: 2px solid var(--h-line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+.c-timeline-list li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05em;
+  font-size: 0.92em;
+  line-height: 1.35;
+}
+.c-timeline-list li::before {
+  content: "";
+  position: absolute;
+  left: -1.2em;
+  top: 0.38em;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--h-accent);
+}
+.c-timeline-list li.is-placeholder::before {
+  background: var(--h-line);
+}
+.c-timeline-t {
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--h-sub);
+}
+.c-timeline-text {
+  color: var(--h-fg);
+}
+
+/* ReportDraft ----------------------------------------------------------------- */
+.c-report {
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  border-radius: var(--h-radius);
+  padding: 0.85em 0.95em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+}
+.c-report-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+.c-report-agency {
+  background: var(--h-accent);
+  color: var(--h-accent-fg);
+  font-size: 0.74em;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 0.22em 0.6em;
+  border-radius: 0.45em;
+}
+.c-report-title {
+  font-weight: 800;
+  font-size: 1.02em;
+}
+.c-draft-chip {
+  margin-left: auto;
+  font-size: 0.66em;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  border: 1px dashed var(--h-line);
+  border-radius: 999px;
+  padding: 0.22em 0.6em;
+  color: var(--h-sub);
+  white-space: nowrap;
+}
+.c-report-fields {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32em;
+}
+.c-report-row {
+  display: grid;
+  grid-template-columns: minmax(5.5em, 34%) 1fr;
+  gap: 0.6em;
+  font-size: 0.88em;
+  line-height: 1.38;
+}
+.c-report-row dt {
+  color: var(--h-sub);
+  font-weight: 600;
+}
+.c-report-row dd {
+  margin: 0;
+  color: var(--h-fg);
+  overflow-wrap: anywhere;
+}
+.c-report-link {
+  align-self: flex-start;
+  color: var(--h-accent);
+  font-weight: 800;
+  font-size: 0.9em;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* CostMeter ------------------------------------------------------------------- */
+.c-cost {
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  border-radius: var(--h-radius);
+  padding: 0.75em 0.95em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+.c-cost-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+.c-cost-title {
+  font-size: 0.95em;
+  font-weight: 700;
+  color: var(--h-fg);
+}
+.c-cost-num {
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.c-wallet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.8em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: rgba(134, 239, 172, 0.18);
+  border-radius: 999px;
+  padding: 0.22em 0.65em;
+}
+.c-wallet.is-sim {
+  background: rgba(253, 230, 138, 0.2);
+}
+.c-wallet em {
+  font-style: normal;
+  font-size: 0.82em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+.c-cost-bar {
+  height: 0.45em;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+.c-cost-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--h-accent), #ffd166);
+  transition: width 0.4s ease;
+}
+.c-cost-evidence {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  flex-wrap: wrap;
+  font-size: 0.86em;
+  font-weight: 700;
+  color: var(--h-fg);
+}
+.c-cost-note {
+  font-size: 0.74em;
+  color: var(--h-sub);
+}
+
+/* MonidTimeline --------------------------------------------------------------- */
+.c-monidtl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+.c-monidtl-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+.c-monidtl-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  font-size: 0.82em;
+  background: var(--h-card);
+  border-radius: 0.55em;
+  padding: 0.32em 0.55em;
+}
+.c-phase {
+  font-size: 0.82em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--h-card-2);
+  border-radius: 0.4em;
+  padding: 0.12em 0.45em;
+}
+.c-monidtl-step.ph-run .c-phase {
+  background: var(--h-accent);
+  color: var(--h-accent-fg);
+}
+.c-need {
+  font-family: var(--mono);
+  font-weight: 700;
+}
+.c-prov {
+  color: var(--h-sub);
+}
+
+/* CodePane -------------------------------------------------------------------- */
+.c-codepane {
+  border-radius: var(--h-radius);
+  overflow: hidden;
+  border: 1px solid var(--h-line);
+  background: rgba(0, 0, 0, 0.28);
+}
+.c-codepane-head {
+  padding: 0.4em 0.8em;
+  background: var(--h-card-2);
+  font-size: 0.78em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.c-codepane-code {
+  margin: 0;
+  padding: 0.7em 0.8em;
+  font-family: var(--mono);
+  font-size: 0.78em;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--h-fg);
+}
+
+/* FrameCard ------------------------------------------------------------------- */
+.frame-renderer .hr-shell,
+.frame-renderer .hearth-screen {
+  height: 100%;
+}
+.c-framecard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7em;
+  padding: 0.4em 0.3em;
+  text-align: left;
+}
+.c-framecard-headline {
+  margin: 0;
+  font-size: 3.9em;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 850;
+  color: var(--h-fg);
+  text-wrap: balance;
+}
+.c-framecard-body {
+  margin: 0;
+  font-size: 1.85em;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--h-sub);
+  text-wrap: pretty;
+}
+.c-framecard-footer {
+  margin-top: 1.2em;
+  padding-top: 0.8em;
+  border-top: 1px solid var(--h-line);
+  font-size: 1.1em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--h-sub);
+}

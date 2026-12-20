@@ -1,0 +1,17 @@
+root = Screen("safe", [headline, verdict, evOfficial, evReports, timeline, family, reportFtc, reportTigta, cost])
+headline = BigMessage("Case closed — nothing was paid", "Your family was not alone. Reports are ready to file.")
+verdict = VerdictBanner("CLOSED", reasons)
+reasons = ["Martha hung up. Nothing was paid."]
+evOfficial = EvidenceCard("ev-official_rules", "The IRS never asks for gift cards", "IRS.gov", rOfficial)
+rOfficial = Receipt("Monid", 0, "live", "fixture-not-billed")
+evReports = EvidenceCard("ev-script_reports", "Known scam script reports", "Reddit", rReports)
+rReports = Receipt("Monid", 0, "live", "fixture-not-billed")
+timeline = Timeline(events)
+events = [{t: 0, text: "Case closed"}]
+family = FamilyPresence(members)
+members = [{name: "{{name}}", state: "Hung up · safe"}, {name: "{{papa}}", state: "Checked on Mom"}, {name: "{{rohan}}", state: "All clear"}]
+reportFtc = ReportDraft("FTC", ftcFields, "https://reportfraud.ftc.gov/")
+ftcFields = [{k: "Type of scam", v: "Government impostor / IRS impersonation"}]
+reportTigta = ReportDraft("TIGTA", tigtaFields, "https://www.treasury.gov/tigta/contact_report_scam.shtml")
+tigtaFields = [{k: "Report type", v: "IRS impersonation scam (phone)"}]
+cost = CostMeter(0, 0.10, 10)

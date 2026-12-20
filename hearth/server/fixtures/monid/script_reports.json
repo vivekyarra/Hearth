@@ -1,0 +1,231 @@
+{
+  "fixture": true,
+  "fixtureNote": "SYNTHETIC DEVELOPMENT FIXTURE — not a live Monid run and not real recorded data. Used only when MONID_LIVE=0. Receipts are labelled fixture-not-billed.",
+  "needId": "script_reports",
+  "recordedAt": "2026-12-08T15:00:00.000Z",
+  "discover": {
+    "query": "Reddit search public scam reports with script phrases: IRS gift cards arrest do not discuss",
+    "response": {
+      "results": [
+        {
+          "provider": "scrapecreators",
+          "providerName": "ScrapeCreators",
+          "endpoint": "/reddit/search",
+          "description": "Search Reddit posts by query",
+          "score": 0.91,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.0035,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 2600,
+              "p95": 6240
+            }
+          }
+        },
+        {
+          "provider": "exa",
+          "providerName": "Exa",
+          "endpoint": "/search",
+          "description": "Semantic web search",
+          "score": 0.83,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.004,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 1900,
+              "p95": 4560
+            }
+          }
+        },
+        {
+          "provider": "apify",
+          "providerName": "Apify",
+          "endpoint": "/reddit-scraper",
+          "description": "Scrape Reddit search results",
+          "score": 0.79,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.005,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 4200,
+              "p95": 10080
+            }
+          }
+        }
+      ],
+      "query": "Reddit search public scam reports with script phrases: IRS gift cards arrest do not discuss",
+      "count": 3
+    }
+  },
+  "chosenKey": "scrapecreators|/reddit/search",
+  "inspects": {
+    "scrapecreators|/reddit/search": {
+      "provider": "scrapecreators",
+      "providerName": "ScrapeCreators",
+      "endpoint": "/reddit/search",
+      "method": "POST",
+      "price": {
+        "type": "PER_CALL",
+        "amount": {
+          "value": 0.0035,
+          "currency": "USD"
+        }
+      },
+      "metrics": {
+        "status": "healthy",
+        "runTimeMs": {
+          "p50": 2600,
+          "p95": 6100
+        }
+      },
+      "notes": [
+        "output.posts[] has id, title, subreddit, selftext, author.",
+        "query, filter=posts, sort=relevance"
+      ],
+      "input": {
+        "body": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "filter": {
+              "type": "string",
+              "default": "posts"
+            },
+            "sort": {
+              "type": "string",
+              "default": "relevance"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    }
+  },
+  "runs": {
+    "scrapecreators|/reddit/search": {
+      "request": {
+        "input": {
+          "body": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              },
+              "filter": {
+                "type": "string",
+                "default": "posts"
+              },
+              "sort": {
+                "type": "string",
+                "default": "relevance"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        },
+        "maxCost": 0.00525
+      },
+      "statusCode": 200,
+      "response": {
+        "runId": "fixture_script_reports_scrapecreators",
+        "provider": "scrapecreators",
+        "endpoint": "/reddit/search",
+        "tag": "hearth:<caseId>",
+        "status": "COMPLETED",
+        "output": {
+          "success": true,
+          "posts": [
+            {
+              "id": "fixturep1",
+              "title": "IRS scam call: $4,800 in back taxes, pay with Target gift cards or be arrested",
+              "subreddit": "Scams",
+              "author": "throwaway_ohio",
+              "selftext": "They said I owed $4,800 and had to pay today with gift cards and not tell anyone.",
+              "url": "https://www.reddit.com/r/Scams/comments/fixturep1/"
+            },
+            {
+              "id": "fixturep2",
+              "title": "Officer Brooks from the IRS wanted gift cards within the hour",
+              "subreddit": "Scams",
+              "author": "ex_retail",
+              "selftext": "Caller claimed to be Officer Daniel Brooks, IRS, threatened arrest.",
+              "url": "https://www.reddit.com/r/Scams/comments/fixturep2/"
+            },
+            {
+              "id": "fixturep3",
+              "title": "My mom was told to buy Target gift cards for back taxes",
+              "subreddit": "personalfinance",
+              "author": "concerned_kid",
+              "selftext": "IRS impersonator demanded $4,800 in gift cards and said do not discuss it.",
+              "url": "https://www.reddit.com/r/personalfinance/comments/fixturep3/"
+            }
+          ]
+        },
+        "providerResponse": {
+          "httpStatus": 200
+        },
+        "price": {
+          "type": "PER_CALL",
+          "amount": {
+            "value": 0.0035,
+            "currency": "USD"
+          }
+        },
+        "cost": {
+          "value": 0.0035,
+          "currency": "USD"
+        },
+        "billing": {
+          "reportedCost": {
+            "currency": "USD",
+            "value": 3500,
+            "unit": "MICRO_DOLLAR"
+          }
+        },
+        "resultCount": 1,
+        "createdAt": "2026-12-08T15:00:00.000Z",
+        "completedAt": "2026-12-08T15:00:00.000Z"
+      }
+    }
+  },
+  "evidence": {
+    "summary": "This script appears in 3 public scam reports (Reddit r/Scams, r/personalfinance): IRS officer, $4,800 in back taxes, Target gift cards, arrest threat, tell no one.",
+    "sourceUrl": "https://www.reddit.com/r/Scams/comments/fixturep1/",
+    "sourceLabel": "Reddit · r/Scams",
+    "quote": "They said I owed $4,800 and had to pay today with gift cards and not tell anyone."
+  },
+  "webhook": true
+}

@@ -1,0 +1,2 @@
+root = Screen("calm", [card])
+card = FrameCard("Call the IRS yourself.", "800-829-1040 is the real IRS number.", "Never pay with gift cards.")

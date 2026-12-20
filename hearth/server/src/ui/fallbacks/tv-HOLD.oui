@@ -1,0 +1,12 @@
+root = Screen("alert", [headline, verdict, countdown, transcript, flags, family, ev1])
+headline = BigMessage("Stop. Do not pay anything.", "Gift cards are how scammers take your money. Real agencies never ask.")
+verdict = VerdictBanner("HOLD", reasons)
+reasons = ["Safety rule: a gift-card demand means HOLD."]
+countdown = StepCountdown("Do not buy any gift cards", 60)
+transcript = LiveTranscript("transcript", ["gift cards", "Target", "arrest", "do not discuss", "within the hour"])
+flags = RedFlagList(flagsList)
+flagsList = [{phrase: "gift cards", kind: "payment"}, {phrase: "arrest", kind: "threat"}]
+family = FamilyPresence(members)
+members = [{name: "{{name}}", state: "Told not to pay"}, {name: "{{papa}}", state: "Checking claims"}, {name: "{{rohan}}", state: "Ready to help"}]
+ev1 = EvidenceCard("ev-official_rules", "The IRS never asks for gift cards", "IRS.gov", r1)
+r1 = Receipt("Monid", 0, "live", "fixture-not-billed")

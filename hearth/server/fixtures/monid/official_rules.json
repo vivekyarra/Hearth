@@ -1,0 +1,212 @@
+{
+  "fixture": true,
+  "fixtureNote": "SYNTHETIC DEVELOPMENT FIXTURE — not a live Monid run and not real recorded data. Used only when MONID_LIVE=0. Receipts are labelled fixture-not-billed.",
+  "needId": "official_rules",
+  "recordedAt": "2026-12-08T15:00:00.000Z",
+  "discover": {
+    "query": "scrape or extract a URL page content: IRS tax scams consumer alerts",
+    "response": {
+      "results": [
+        {
+          "provider": "jina",
+          "providerName": "Jina Reader",
+          "endpoint": "/reader",
+          "description": "Read a URL as clean markdown",
+          "score": 0.88,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.001,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 1800,
+              "p95": 4320
+            }
+          }
+        },
+        {
+          "provider": "exa",
+          "providerName": "Exa",
+          "endpoint": "/contents",
+          "description": "Get page contents for URLs",
+          "score": 0.84,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.0025,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 1400,
+              "p95": 3360
+            }
+          }
+        },
+        {
+          "provider": "firecrawl",
+          "providerName": "Firecrawl",
+          "endpoint": "/scrape",
+          "description": "Scrape a URL into markdown",
+          "score": 0.9,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.003,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 3200,
+              "p95": 7680
+            }
+          }
+        }
+      ],
+      "query": "scrape or extract a URL page content: IRS tax scams consumer alerts",
+      "count": 3
+    }
+  },
+  "chosenKey": "jina|/reader",
+  "inspects": {
+    "jina|/reader": {
+      "provider": "jina",
+      "providerName": "Jina Reader",
+      "endpoint": "/reader",
+      "description": "Read a URL as clean markdown",
+      "method": "POST",
+      "price": {
+        "type": "PER_CALL",
+        "amount": {
+          "value": 0.001,
+          "currency": "USD"
+        }
+      },
+      "metrics": {
+        "status": "healthy",
+        "runTimeMs": {
+          "p50": 1800,
+          "p95": 4300
+        }
+      },
+      "notes": [
+        "output.data.content holds the page text.",
+        "Pass the full URL including https:// in body.url."
+      ],
+      "input": {
+        "body": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "URL to read"
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "markdown",
+                "text"
+              ],
+              "default": "markdown"
+            }
+          },
+          "required": [
+            "url"
+          ]
+        }
+      }
+    }
+  },
+  "runs": {
+    "jina|/reader": {
+      "request": {
+        "input": {
+          "body": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "description": "URL to read"
+              },
+              "format": {
+                "type": "string",
+                "enum": [
+                  "markdown",
+                  "text"
+                ],
+                "default": "markdown"
+              }
+            },
+            "required": [
+              "url"
+            ]
+          }
+        },
+        "maxCost": 0.0015
+      },
+      "statusCode": 200,
+      "response": {
+        "runId": "fixture_official_rules_jina",
+        "provider": "jina",
+        "endpoint": "/reader",
+        "tag": "hearth:<caseId>",
+        "status": "COMPLETED",
+        "output": {
+          "data": {
+            "title": "Tax Scams / Consumer Alerts",
+            "url": "https://www.irs.gov/newsroom/tax-scams-consumer-alerts",
+            "content": "Tax Scams / Consumer Alerts. The IRS will never: call to demand immediate payment over the phone, nor will it call about taxes owed without first having mailed you a bill; demand that you pay taxes without giving you the opportunity to question or appeal the amount; require you to use a specific payment method such as a prepaid debit card, gift card or wire transfer; ask for credit or debit card numbers over the phone; or threaten to bring in local police or other law-enforcement to arrest you for not paying."
+          }
+        },
+        "providerResponse": {
+          "httpStatus": 200
+        },
+        "price": {
+          "type": "PER_CALL",
+          "amount": {
+            "value": 0.001,
+            "currency": "USD"
+          }
+        },
+        "cost": {
+          "value": 0.001,
+          "currency": "USD"
+        },
+        "billing": {
+          "reportedCost": {
+            "currency": "USD",
+            "value": 1000,
+            "unit": "MICRO_DOLLAR"
+          }
+        },
+        "resultCount": 1,
+        "createdAt": "2026-12-08T15:00:00.000Z",
+        "completedAt": "2026-12-08T15:00:00.000Z"
+      }
+    }
+  },
+  "evidence": {
+    "summary": "The IRS never calls to demand immediate payment, never asks for gift cards or wire transfers, and never threatens arrest by local police. It contacts taxpayers by mail first.",
+    "sourceUrl": "https://www.irs.gov/newsroom/tax-scams-consumer-alerts",
+    "sourceLabel": "IRS.gov · Tax Scams / Consumer Alerts",
+    "quote": "The IRS will never ... require you to use a specific payment method such as a prepaid debit card, gift card or wire transfer ... or threaten to bring in local police ... to arrest you for not paying."
+  },
+  "webhook": true
+}

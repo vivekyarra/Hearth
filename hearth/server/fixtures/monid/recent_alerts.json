@@ -1,0 +1,232 @@
+{
+  "fixture": true,
+  "fixtureNote": "SYNTHETIC DEVELOPMENT FIXTURE — not a live Monid run and not real recorded data. Used only when MONID_LIVE=0. Receipts are labelled fixture-not-billed.",
+  "needId": "recent_alerts",
+  "recordedAt": "2026-12-08T15:00:00.000Z",
+  "discover": {
+    "query": "news search: IRS impersonation scam warning, last 30 days",
+    "response": {
+      "results": [
+        {
+          "provider": "exa",
+          "providerName": "Exa",
+          "endpoint": "/search",
+          "description": "Semantic web search with news filter",
+          "score": 0.92,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.003,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 1900,
+              "p95": 4560
+            }
+          }
+        },
+        {
+          "provider": "tavily",
+          "providerName": "Tavily",
+          "endpoint": "/search",
+          "description": "Web search for AI agents",
+          "score": 0.85,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.004,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 1500,
+              "p95": 3600
+            }
+          }
+        },
+        {
+          "provider": "perplexity",
+          "providerName": "Perplexity",
+          "endpoint": "/search",
+          "description": "Web search with citations",
+          "score": 0.88,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.005,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 2300,
+              "p95": 5520
+            }
+          }
+        }
+      ],
+      "query": "news search: IRS impersonation scam warning, last 30 days",
+      "count": 3
+    }
+  },
+  "chosenKey": "exa|/search",
+  "inspects": {
+    "exa|/search": {
+      "provider": "exa",
+      "providerName": "Exa",
+      "endpoint": "/search",
+      "method": "POST",
+      "price": {
+        "type": "PER_CALL",
+        "amount": {
+          "value": 0.003,
+          "currency": "USD"
+        }
+      },
+      "metrics": {
+        "status": "healthy",
+        "runTimeMs": {
+          "p50": 1900,
+          "p95": 4400
+        }
+      },
+      "notes": [
+        "output.results[] has title, url, publishedDate, author, text."
+      ],
+      "input": {
+        "body": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "category": {
+              "type": "string",
+              "default": "news"
+            },
+            "numResults": {
+              "type": "number",
+              "default": 3
+            },
+            "startPublishedDate": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    }
+  },
+  "runs": {
+    "exa|/search": {
+      "request": {
+        "input": {
+          "body": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string",
+                "default": "news"
+              },
+              "numResults": {
+                "type": "number",
+                "default": 3
+              },
+              "startPublishedDate": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        },
+        "maxCost": 0.0045
+      },
+      "statusCode": 200,
+      "response": {
+        "runId": "fixture_recent_alerts_exa",
+        "provider": "exa",
+        "endpoint": "/search",
+        "tag": "hearth:<caseId>",
+        "status": "COMPLETED",
+        "output": {
+          "results": [
+            {
+              "title": "IRS warns taxpayers about surge in gift-card impersonation scams",
+              "url": "https://www.irs.gov/newsroom/irs-warns-taxpayers-gift-card-scams",
+              "publishedDate": "2026-12-05",
+              "author": "IRS Newswire",
+              "text": "Scammers posing as IRS officers demand gift cards and threaten arrest."
+            },
+            {
+              "title": "FTC data: older adults lost billions to government impostor scams",
+              "url": "https://www.ftc.gov/news-events/data-visualizations/gift-card-scams",
+              "publishedDate": "2026-12-02",
+              "author": "FTC",
+              "text": "Gift cards are the most requested payment method in government impostor scams."
+            },
+            {
+              "title": "Officer Brooks? It's a scam, police say",
+              "url": "https://www.consumerreports.org/money/scams/irs-impersonation-scams",
+              "publishedDate": "2026-12-01",
+              "author": "Consumer Reports",
+              "text": "Callers claiming to be IRS officers demand immediate payment and warn not to hang up."
+            }
+          ]
+        },
+        "providerResponse": {
+          "httpStatus": 200
+        },
+        "price": {
+          "type": "PER_CALL",
+          "amount": {
+            "value": 0.003,
+            "currency": "USD"
+          }
+        },
+        "cost": {
+          "value": 0.003,
+          "currency": "USD"
+        },
+        "billing": {
+          "reportedCost": {
+            "currency": "USD",
+            "value": 3000,
+            "unit": "MICRO_DOLLAR"
+          }
+        },
+        "resultCount": 1,
+        "createdAt": "2026-12-08T15:00:00.000Z",
+        "completedAt": "2026-12-08T15:00:00.000Z"
+      }
+    }
+  },
+  "evidence": {
+    "summary": "IRS Newswire (Dec 5, 2026): “IRS warns taxpayers about surge in gift-card impersonation scams.” FTC and Consumer Reports also warn about callers posing as IRS officers demanding gift cards.",
+    "sourceUrl": "https://www.irs.gov/newsroom/irs-warns-taxpayers-gift-card-scams",
+    "sourceLabel": "IRS Newswire · Dec 5, 2026",
+    "quote": "Scammers posing as IRS officers demand gift cards and threaten arrest."
+  },
+  "webhook": true
+}

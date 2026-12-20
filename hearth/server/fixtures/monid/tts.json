@@ -1,0 +1,143 @@
+{
+  "fixture": true,
+  "fixtureNote": "SYNTHETIC DEVELOPMENT FIXTURE — not a live Monid run and not real recorded data. Used only when MONID_LIVE=0. Receipts are labelled fixture-not-billed.",
+  "needId": "tts",
+  "recordedAt": "2026-12-08T15:00:00.000Z",
+  "discover": {
+    "query": "ElevenLabs text-to-speech generate speech mp3",
+    "response": {
+      "results": [
+        {
+          "provider": "elevenlabs",
+          "providerName": "ElevenLabs",
+          "endpoint": "/text-to-speech",
+          "description": "Text-to-speech narration",
+          "score": 0.94,
+          "tags": [
+            "readonly"
+          ],
+          "price": {
+            "type": "PER_CALL",
+            "amount": {
+              "value": 0.003,
+              "currency": "USD"
+            }
+          },
+          "metrics": {
+            "status": "healthy",
+            "runTimeMs": {
+              "p50": 2400,
+              "p95": 5760
+            }
+          }
+        }
+      ],
+      "query": "ElevenLabs text-to-speech generate speech mp3",
+      "count": 1
+    }
+  },
+  "chosenKey": "elevenlabs|/text-to-speech",
+  "inspects": {
+    "elevenlabs|/text-to-speech": {
+      "provider": "elevenlabs",
+      "providerName": "ElevenLabs",
+      "endpoint": "/text-to-speech",
+      "description": "Text-to-speech narration",
+      "method": "POST",
+      "price": {
+        "type": "PER_CALL",
+        "amount": {
+          "value": 0.003,
+          "currency": "USD"
+        }
+      },
+      "metrics": {
+        "status": "healthy",
+        "runTimeMs": {
+          "p50": 2400,
+          "p95": 5100
+        }
+      },
+      "notes": [
+        "Artifact { download_link, content_type } is inside output."
+      ],
+      "input": {
+        "body": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "voice": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ]
+        }
+      }
+    }
+  },
+  "runs": {
+    "elevenlabs|/text-to-speech": {
+      "request": {
+        "input": {
+          "body": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "voice": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        },
+        "maxCost": 0.0045
+      },
+      "statusCode": 200,
+      "response": {
+        "runId": "fixture_tts_elevenlabs",
+        "provider": "elevenlabs",
+        "endpoint": "/text-to-speech",
+        "tag": "hearth:<caseId>",
+        "status": "COMPLETED",
+        "output": {
+          "audio": {
+            "content_type": "audio/mpeg"
+          }
+        },
+        "providerResponse": {
+          "httpStatus": 200
+        },
+        "price": {
+          "type": "PER_CALL",
+          "amount": {
+            "value": 0.003,
+            "currency": "USD"
+          }
+        },
+        "cost": {
+          "value": 0.003,
+          "currency": "USD"
+        },
+        "billing": {
+          "reportedCost": {
+            "currency": "USD",
+            "value": 3000,
+            "unit": "MICRO_DOLLAR"
+          }
+        },
+        "resultCount": 1,
+        "createdAt": "2026-12-08T15:00:00.000Z",
+        "completedAt": "2026-12-08T15:00:00.000Z"
+      }
+    }
+  },
+  "webhook": false
+}

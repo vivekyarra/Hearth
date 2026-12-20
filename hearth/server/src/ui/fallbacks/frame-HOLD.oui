@@ -1,0 +1,2 @@
+root = Screen("alert", [card])
+card = FrameCard("Don't pay anything.", "The caller asked for gift cards. Real agencies never do.", "Your family is on it.")

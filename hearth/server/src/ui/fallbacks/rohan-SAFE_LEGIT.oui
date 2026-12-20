@@ -1,0 +1,8 @@
+root = Screen("safe", [headline, verdict, family])
+headline = BigMessage("This call looks legitimate.", "Grandma will call the real IRS herself at 800-829-1040.")
+verdict = VerdictBanner("SAFE_LEGIT", reasons)
+reasons = ["Papa confirmed through the real IRS number."]
+voice = VoiceNoteButton("Hold to record a voice note for Grandma. It plays out loud on her TV.", "tv")
+checkin = ActionButton("Check in: I'm safe", "safe", @CheckinSafe())
+family = FamilyPresence(members)
+members = [{name: "{{name}}", state: "On the call"}, {name: "{{papa}}", state: "Checking claims"}, {name: "{{rohan}}", state: "Ready to help"}]

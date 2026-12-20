@@ -1,0 +1,8 @@
+root = Screen("safe", [headline, verdict, ev1, family])
+headline = BigMessage("Call the IRS yourself at 800-829-1040.", "Hearth never tells you to pay. Hang up and call the real IRS.")
+verdict = VerdictBanner("SAFE_LEGIT", reasons)
+reasons = ["Your family confirmed through the real IRS number.", "Call the IRS yourself at 800-829-1040."]
+ev1 = EvidenceCard("ev-real_contact", "The real IRS number is 800-829-1040", "IRS.gov", r1)
+r1 = Receipt("Monid", 0, "live", "fixture-not-billed")
+family = FamilyPresence(members)
+members = [{name: "{{name}}", state: "Calling the real IRS"}, {name: "{{papa}}", state: "Confirmed via IRS"}, {name: "{{rohan}}", state: "Standing by"}]

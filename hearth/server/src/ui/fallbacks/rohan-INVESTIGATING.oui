@@ -1,0 +1,8 @@
+root = Screen("alert", [headline, verdict, voice, checkin, family])
+headline = BigMessage("Grandma is on a scam call right now.", "Send her your voice. She listens to you.")
+verdict = VerdictBanner("INVESTIGATING", reasons)
+reasons = ["Hearth is checking the caller's claims."]
+voice = VoiceNoteButton("Hold to record a voice note for Grandma. It plays out loud on her TV.", "tv")
+checkin = ActionButton("Check in: I'm safe", "safe", @CheckinSafe())
+family = FamilyPresence(members)
+members = [{name: "{{name}}", state: "On the call"}, {name: "{{papa}}", state: "Checking claims"}, {name: "{{rohan}}", state: "Ready to help"}]

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb8d8"/><stop offset=".6" stop-color="#d7c6a8"/><stop offset="1" stop-color="#5a6a52"/></linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f5f8a"/><stop offset="1" stop-color="#263a57"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="360" cy="260" r="110" fill="#fff3d0" opacity=".8"/>
+  <path d="M0 780 Q 500 690 900 770 T 1600 760 V1000 H0Z" fill="#3f5240" opacity=".8"/>
+  <g transform="translate(880 555)">
+    <path d="M-250 460 Q -220 140 0 120 Q 220 140 250 460 Z" fill="url(#shirt)"/>
+    <path d="M-46 130 L0 230 L46 130 Z" fill="#f1c9a5"/>
+    <circle cx="0" cy="-45" r="128" fill="#e7b892"/>
+    <path d="M-126 -70 Q -110 -205 0 -200 Q 110 -205 126 -70 Q 80 -130 0 -128 Q -80 -130 -126 -70Z" fill="#4a3a30"/>
+    <circle cx="-44" cy="-50" r="11" fill="#231714"/><circle cx="44" cy="-50" r="11" fill="#231714"/>
+    <path d="M-40 8 Q 0 36 40 8" stroke="#231714" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <rect x="-78" y="-100" width="60" height="38" rx="10" fill="none" stroke="#3a2a22" stroke-width="7"/>
+    <rect x="18" y="-100" width="60" height="38" rx="10" fill="none" stroke="#3a2a22" stroke-width="7"/>
+    <path d="M-18 -82 H18" stroke="#3a2a22" stroke-width="7"/>
+  </g>
+  <g transform="translate(180 110)">
+    <text font-family="Georgia, serif" font-size="64" fill="#1d3048" font-weight="700">David</text>
+    <text y="52" font-family="system-ui, sans-serif" font-size="30" fill="#1d3048" opacity=".8">Papa · Martha's son</text>
+  </g>
+  <text x="1570" y="965" text-anchor="end" font-family="system-ui, sans-serif" font-size="26" fill="#ffffff" opacity=".7">illustration · demo slideshow</text>
+</svg>
