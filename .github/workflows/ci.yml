@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, build, fallbacks and E2E (fixture mode)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: hearth
+    env:
+      # Never make paid calls in CI. No Monid key, no LLM key, no .env are provided.
+      MONID_LIVE: "0"
+      PUBLIC_URL: ""
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: hearth/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium for the photo-frame renderer
+        run: npx playwright install --with-deps chromium
+
+      - name: Typecheck (server + web)
+        run: npm run typecheck
+
+      - name: Build web bundle
+        run: npm run build
+
+      - name: Validate all 37 fallback OpenUI screens
+        run: npx tsx server/scripts/check-fallbacks.ts
+
+      - name: Start hub (fixture mode, no secrets) and run the 87-check E2E
+        run: |
+          set -euo pipefail
+          npm start > "$RUNNER_TEMP/hearth-hub.log" 2>&1 &
+          HUB_PID=$!
+          ready=0
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8787/api/health -o "$RUNNER_TEMP/health.json"; then
+              ready=1
+              break
+            fi
+            if ! kill -0 "$HUB_PID" 2>/dev/null; then
+              echo "Hub exited early"
+              break
+            fi
+            sleep 1
+          done
+          if [ -f "$RUNNER_TEMP/health.json" ]; then cat "$RUNNER_TEMP/health.json"; echo; fi
+          if [ "$ready" != "1" ]; then
+            echo "Hub did not become healthy in 60s"
+            cat "$RUNNER_TEMP/hearth-hub.log" || true
+            exit 1
+          fi
+          npm run test:e2e
+
+      - name: Upload hub log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hearth-hub-log
+          path: ${{ runner.temp }}/hearth-hub.log
+          if-no-files-found: ignore
+          retention-days: 7
