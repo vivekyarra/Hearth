@@ -1,6 +1,6 @@
 # HEARTH STATUS
-Last updated: 2026-12-20T23:55:00+05:30 by vivekyarra
-Current milestone: T1/T5/CI-fix complete; T6 pushing for CI green before fast-forwarding `main`. T2–T4 need the human / physical devices (listed under Blocked).
+Last updated: 2026-12-21T00:40:00+05:30 by Claude (took over after Antigravity)
+Current milestone: T1, T2, T5, T6 DONE and verified live; `main` = CI-green 843988a. Only device/human steps remain (T3, T4, filming). Hub + tunnel are running live.
 
 ## Done
 - [x] **T1 — Monid fixes** (`hearth/server/src/monid/needs.ts`, `hearth/server/src/audio/tts.ts`, `hearth/server/src/scheduler/scamWeather.ts`, `hearth/server/src/tests/e2e.ts`):
@@ -23,10 +23,18 @@ Current milestone: T1/T5/CI-fix complete; T6 pushing for CI green before fast-fo
   - Added `hearth/docs/SUBMIT.md` with 81-char one-liner, X/LinkedIn post tagging `@openuidev` with repo URL and `<VIDEO_URL_PLACEHOLDER>`, and tracks (Wildcard, Best Use of Monid, Leaderboard).
 
 ## In progress
-- [ ] **CI green & merge to `main`**: commit and push `feat/hearth-app`, wait for GitHub Actions CI green, then fast-forward `main` and push `main`.
+- (none — everything code-side is done; see Blocked for human steps)
+
+## Done 2026-12-21 (Claude)
+- [x] **T2 — Tunnel + webhooks:** cloudflared quick tunnel `https://indication-plugins-want-rendered.trycloudflare.com` → `PUBLIC_URL`; `MONID_LIVE=1`. Monid webhook "Hearth hub" registered in the dashboard (run finished events) → `PUBLIC_URL/webhooks/monid`; `whsec_` secret saved in `.env`.
+- [x] **Webhook bugs fixed (`server/src/monid/webhooks.ts`):** route was mounted at `/webhooks/webhooks/monid` (never reachable); raw body never captured; old verifier accepted any signature. Now Standard Webhooks v1 (HMAC over `id.timestamp.body`, base64-decoded key, 5-min window). Verified live: forged → 401; 6/6 real `run.completed` deliveries `verified=true matched=true`.
+- [x] **number_check honesty (`needs.ts`):** only counts results containing the caller's exact digits (was reporting generic BBB search pages as "reports mention this number").
+- [x] **Live E2E through the public tunnel:** 83/83 PASS, case CLOSED, 6 real evidence cards, $0.0044/case.
+- [x] **HTTPS device pages:** /tv, /papa render over the tunnel; service worker registers in real Chromium (embedded Claude browser can't — irrelevant to phones); `/audio/scam-irs.mp3` (real ElevenLabs via Monid) served.
+- [x] CI green on 843988a; `main` fast-forwarded.
 
 ## Blocked / decisions needed from human
-- **T2 (Tunnel & webhooks):** Start Cloudflare tunnel `& "C:\Program Files (x86)\cloudflared\cloudflared.exe" tunnel --url http://localhost:8787`, put the printed `https://*.trycloudflare.com` URL in `hearth/.env` as `PUBLIC_URL`, restart the hub, and register `PUBLIC_URL/webhooks/monid` in the Monid dashboard with `MONID_WEBHOOK_SECRET`.
+- ⚠️ The tunnel URL changes if cloudflared or the laptop restarts. If it does: update `PUBLIC_URL`, restart the hub, edit the "Hearth hub" webhook URL in app.monid.ai/webhooks, and re-pair devices.
 - **T3 (Real-device run):** Pair TV, gma-phone, papa (on 4G), rohan, and ipad from `/pair` using the tunnel URL. Place a real call on speakerphone with `/listen` open on the laptop, run the full IRS story 3× in a row (≤ 60 s each), and report any device quirks (D-pad focus, autoplay, Safari mic/recording, Android push).
 - **T4 (Photo frame):** Run `npm run uhale:login -w server` and sign in once to Uhale (or download the PNG from `/frame-export` and send it to the frame from the Uhale phone app).
 - **Filming:** Record the ~1-minute demo video and replace `<VIDEO_URL_PLACEHOLDER>` in `hearth/docs/SUBMIT.md` and `hearth/README.md`.
