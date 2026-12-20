@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { Router, type Request } from "express";
+import express, { Router, type Request } from "express";
 import { config } from "../config";
 import { monidEngine } from "./engine";
 
@@ -8,8 +8,7 @@ import { monidEngine } from "./engine";
  * run.timed_out / wallet.balance_exhausted …). Signed JSON POST.
  *
  * Signature verification: Monid signs webhook bodies. We verify with MONID_WEBHOOK_SECRET when it
- * is set, accepting an HMAC-SHA256 hex/base64 signature in x-monid-signature, x-webhook-signature
- * or svix-style "v1,<base64>" signatures (t=<ts>,v1=<sig>). Without a configured secret, webhooks
+ * is set, using the Standard Webhooks scheme (see verifyWebhookSignature). Without a configured secret, webhooks
  * are only accepted from loopback in dev and are labelled unverified on the console.
  */
 
@@ -21,47 +20,26 @@ function safeEqual(a: string, b: string): boolean {
 }
 
 export function verifyWebhookSignature(rawBody: Buffer, headers: Record<string, string | string[] | undefined>): { ok: boolean; reason: string } {
+  // Monid uses the Standard Webhooks scheme (whsec_ secret, webhook-id / webhook-timestamp /
+  // webhook-signature headers): HMAC-SHA256 over "<id>.<timestamp>.<body>" keyed with the
+  // base64-decoded secret; header carries one or more space-separated "v1,<base64>" signatures.
   const secret = config.monid.webhookSecret;
   const get = (name: string) => {
-    const v = headers[name] ?? headers[name.toLowerCase()];
+    const v = headers[name.toLowerCase()];
     return Array.isArray(v) ? v[0] : v;
   };
   if (!secret) return { ok: false, reason: "no_secret_configured" };
-  const sigHeader = get("x-monid-signature") ?? get("x-webhook-signature") ?? get("svix-signature") ?? get("monid-signature");
-  if (!sigHeader) return { ok: false, reason: "missing_signature" };
-
-  // Candidate payloads: raw body, and timestamp-prefixed body for timestamped schemes.
-  const ts = get("x-monid-timestamp") ?? get("x-webhook-timestamp") ?? get("svix-timestamp");
-  const secrets = [secret, secret.startsWith("whsec_") ? secret.slice(6) : "", secret.startsWith("whsec_") ? Buffer.from(secret.slice(6), "base64").toString("utf8") : ""].filter(Boolean);
-
-  for (const sec of secrets) {
-    const candidates: { payload: string | Buffer; sigs: string[] }[] = [];
-    const plainHex = createHmac("sha256", sec).update(rawBody).digest("hex");
-    const plainB64 = createHmac("sha256", sec).update(rawBody).digest("base64");
-    const sigs = sigHeader.split(/[\s,]+/).map((s) => s.trim()).filter(Boolean);
-    const extras: string[] = [];
-    for (const s of sigs) {
-      if (s.includes(",") || s.includes("=")) {
-        // svix style: "v1,<b64>" or "v1=<b64>"
-        const m = s.match(/^v1[,=](.+)$/);
-        if (m) extras.push(m[1]);
-      }
-    }
-    candidates.push({ payload: rawBody, sigs: [...sigs, ...extras, plainHex, plainB64] });
-    if (ts) {
-      const prefixed = Buffer.concat([Buffer.from(`${ts}.`), rawBody]);
-      const h = createHmac("sha256", sec).update(prefixed).digest("hex");
-      const b = createHmac("sha256", sec).update(prefixed).digest("base64");
-      candidates.push({ payload: prefixed, sigs: [h, b] });
-    }
-    for (const c of candidates) {
-      for (const provided of c.sigs) {
-        if (provided === plainHex || provided === plainB64) return { ok: true, reason: "hmac-sha256" };
-        for (const computed of [c.payload === rawBody ? plainHex : "", c.payload === rawBody ? plainB64 : "", c.payload !== rawBody ? createHmac("sha256", sec).update(c.payload).digest("hex") : "", c.payload !== rawBody ? createHmac("sha256", sec).update(c.payload).digest("base64") : ""]) {
-          if (computed && provided.length === computed.length && safeEqual(provided, computed)) return { ok: true, reason: "hmac-sha256" };
-        }
-      }
-    }
+  const id = get("webhook-id") ?? get("svix-id");
+  const ts = get("webhook-timestamp") ?? get("svix-timestamp");
+  const sigHeader = get("webhook-signature") ?? get("svix-signature");
+  if (!id || !ts || !sigHeader) return { ok: false, reason: "missing_signature_headers" };
+  const tsNum = Number(ts);
+  if (!Number.isFinite(tsNum) || Math.abs(Date.now() / 1000 - tsNum) > 5 * 60) return { ok: false, reason: "timestamp_out_of_tolerance" };
+  const key = Buffer.from(secret.startsWith("whsec_") ? secret.slice(6) : secret, "base64");
+  const expected = createHmac("sha256", key).update(Buffer.concat([Buffer.from(`${id}.${ts}.`), rawBody])).digest("base64");
+  for (const part of sigHeader.split(" ")) {
+    const [version, sig] = part.split(",", 2);
+    if (version === "v1" && sig && safeEqual(sig, expected)) return { ok: true, reason: "standard-webhooks-v1" };
   }
   return { ok: false, reason: "invalid_signature" };
 }
@@ -69,8 +47,11 @@ export function verifyWebhookSignature(rawBody: Buffer, headers: Record<string, 
 export function webhooksRouter() {
   const router = Router();
 
-  router.post("/webhooks/monid", (req: Request, res) => {
-    const raw = (req as Request & { rawBody?: Buffer }).rawBody ?? Buffer.from(JSON.stringify(req.body ?? {}));
+  router.post("/monid", express.raw({ type: "*/*", limit: "1mb" }), (req: Request, res) => {
+    // Exact bytes Monid signed — never re-serialize before verifying.
+    const raw: Buffer = Buffer.isBuffer(req.body) ? req.body : Buffer.from("");
+    let parsed: unknown = {};
+    try { parsed = raw.length ? JSON.parse(raw.toString("utf8")) : {}; } catch { parsed = {}; }
     const headers = req.headers as Record<string, string | string[] | undefined>;
     const secretConfigured = Boolean(config.monid.webhookSecret);
     const remote = req.ip ?? "";
@@ -92,7 +73,7 @@ export function webhooksRouter() {
       reason = "unverified (no MONID_WEBHOOK_SECRET set)";
     }
 
-    const body = (req.body ?? {}) as Record<string, unknown>;
+    const body = (parsed ?? {}) as Record<string, unknown>;
     const data = (body.data ?? body.payload ?? body) as Record<string, unknown>;
     const eventType = String(body.type ?? body.event ?? data.type ?? "run.completed");
     const runId = String(data.runId ?? data.run_id ?? body.runId ?? body.run_id ?? "");

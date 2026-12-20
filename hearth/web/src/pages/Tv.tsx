@@ -293,13 +293,17 @@ export function Tv() {
         <div
           style={{
             position: "absolute",
-            bottom: 18,
-            left: 48,
-            right: 48,
+            top: 18,
+            left: "50%",
+            transform: "translateX(-50%)",
+            padding: "4px 16px",
+            borderRadius: 999,
+            background: "rgba(0,0,0,0.45)",
             textAlign: "center",
-            fontSize: 22,
-            color: "rgba(255,255,255,0.72)",
+            fontSize: 18,
+            color: "rgba(255,255,255,0.86)",
             letterSpacing: "0.02em",
+            whiteSpace: "nowrap",
             pointerEvents: "none",
             zIndex: 30,
           }}

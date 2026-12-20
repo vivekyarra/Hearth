@@ -242,9 +242,15 @@ export const NEEDS: Record<NeedId, NeedSpec> = {
       return { query: `${num} scam reports`, search_queries: [`${num} scam reports`, `${num} IRS scam`], max_results: 5 };
     },
     investigation: { claims: ["identity"] },
-    summarize: (output) => {
+    summarize: (output, c) => {
       const arrs = findArrays(output, ["results", "items", "hits"]);
-      const items = arrs[0] ?? [];
+      const all = (arrs[0] ?? []) as Record<string, unknown>[];
+      // Only count results that actually contain the caller's digits — a generic
+      // "scam tracker" search page is not a report about THIS number.
+      const num = (callerNumberFromTranscript(c) ?? "").replace(/\D/g, "").slice(-10);
+      const items = num.length === 10
+        ? all.filter((it) => JSON.stringify(it).replace(/\D/g, "").includes(num))
+        : [];
       const first = items[0] as Record<string, unknown> | undefined;
       const title = first ? pickStr(first, ["title", "name"]) : undefined;
       const url = first ? pickStr(first, ["url", "link"]) : undefined;
@@ -255,7 +261,7 @@ export const NEEDS: Record<NeedId, NeedSpec> = {
         };
       }
       return {
-        summary: `${items.length} public report${items.length === 1 ? "" : "s"} mention this number${title ? `: “${title.slice(0, 100)}”` : ""}.`,
+        summary: `${items.length} public page${items.length === 1 ? "" : "s"} mention this exact number${title ? `: “${title.slice(0, 100)}”` : ""}.`,
         sourceUrl: url,
         sourceLabel: "Web search · number reports",
         quote: title,
