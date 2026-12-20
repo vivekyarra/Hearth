@@ -57,6 +57,8 @@ export function VoiceRecorder({ open, onClose, socket, lang, onSent }: Props) {
 
   const streamRef = useRef<MediaStream | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
+  const pressAtRef = useRef(0);
+  const tapModeRef = useRef(false);
   const chunksRef = useRef<Blob[]>([]);
   const mimeRef = useRef<string>("");
   const captionRef = useRef("");
@@ -114,6 +116,38 @@ export function VoiceRecorder({ open, onClose, socket, lang, onSent }: Props) {
     streamRef.current = null;
   }, [stopRecog]);
 
+  // Ask for the mic. Also called straight from a tap ("Turn on microphone"), because some phone
+  // browsers only show the permission prompt in response to a user gesture.
+  const requestMic = useCallback(async () => {
+    setError(null);
+    setPhase("requesting");
+    mountedRef.current = true;
+    closedRef.current = false;
+      try {
+      if (!navigator.mediaDevices?.getUserMedia) throw new Error("This browser cannot access the microphone here (needs HTTPS or localhost).");
+      if (typeof MediaRecorder === "undefined") throw new Error("This browser does not support MediaRecorder.");
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: false });
+      if (!mountedRef.current || closedRef.current) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      streamRef.current = stream;
+      setPhase("ready");
+    } catch (err) {
+      const name = (err as { name?: string }).name ?? "";
+      const msg =
+        name === "NotAllowedError" || name === "SecurityError"
+          ? "Microphone permission was blocked. Allow the mic for this site and try again."
+          : name === "NotFoundError"
+            ? "No microphone was found on this device."
+            : (err as Error).message || "Could not open the microphone.";
+      setError(msg);
+      setPhase("error");
+    }
+  }, []);
+  const requestMicRef = useRef(requestMic);
+  requestMicRef.current = requestMic;
+
   // Open: ask for the mic and get the recorder ready.
   useEffect(() => {
     if (!open) return;
@@ -126,29 +160,7 @@ export function VoiceRecorder({ open, onClose, socket, lang, onSent }: Props) {
     captionRef.current = "";
     chunksRef.current = [];
     mimeRef.current = pickMime();
-    (async () => {
-      try {
-        if (!navigator.mediaDevices?.getUserMedia) throw new Error("This browser cannot access the microphone here (needs HTTPS or localhost).");
-        if (typeof MediaRecorder === "undefined") throw new Error("This browser does not support MediaRecorder.");
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: false });
-        if (!mountedRef.current || closedRef.current) {
-          stream.getTracks().forEach((t) => t.stop());
-          return;
-        }
-        streamRef.current = stream;
-        setPhase("ready");
-      } catch (err) {
-        const name = (err as { name?: string }).name ?? "";
-        const msg =
-          name === "NotAllowedError" || name === "SecurityError"
-            ? "Microphone permission was blocked. Allow the mic for this site and try again."
-            : name === "NotFoundError"
-              ? "No microphone was found on this device."
-              : (err as Error).message || "Could not open the microphone.";
-        setError(msg);
-        setPhase("error");
-      }
-    })();
+    void requestMicRef.current();
     return () => {
       mountedRef.current = false;
     };
@@ -172,6 +184,8 @@ export function VoiceRecorder({ open, onClose, socket, lang, onSent }: Props) {
   );
 
   const startRecognition = useCallback(() => {
+    // On phones the speech recognizer competes with MediaRecorder for the mic and can kill the recording.
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) return;
     const r = makeRecognition(lang);
     if (!r) return;
     recogRef.current = r;
@@ -214,7 +228,7 @@ export function VoiceRecorder({ open, onClose, socket, lang, onSent }: Props) {
       setPhase("sending");
       void (async () => {
         try {
-          if (blob.size < 200) throw new Error("That recording was too short — hold the button while you talk.");
+          if (blob.size < 200) throw new Error("That recording was too short — tap, talk for a couple of seconds, then tap again.");
           const buf = await blob.arrayBuffer();
           socket.emit("voicenote:upload", buf, { mime: type.split(";")[0], caption: finalCaption, durationMs: Math.round(durationMs) }, (ack: unknown) => {
             const a = ack as { ok?: boolean; reason?: string; note?: { id?: string } } | undefined;
@@ -313,7 +327,7 @@ export function VoiceRecorder({ open, onClose, socket, lang, onSent }: Props) {
         <div className="sheet-head">
           <div>
             <div className="sheet-kicker">Voice note → Grandma's TV</div>
-            <h2>Hold to record. Release to send.</h2>
+            <h2>Tap to record. Tap again to send.</h2>
           </div>
           <button type="button" className="sheet-close" aria-label="Close" onClick={onClose} disabled={phase === "sending"}>
             ✕
@@ -323,6 +337,9 @@ export function VoiceRecorder({ open, onClose, socket, lang, onSent }: Props) {
         {phase === "requesting" ? (
           <div className="rec-status">
             <span className="spinner" aria-hidden /> Waiting for microphone permission…
+            <button type="button" className="btn btn-primary" style={{ marginTop: 12 }} onClick={() => void requestMic()}>
+              🎙️ Turn on microphone
+            </button>
           </div>
         ) : null}
 
@@ -330,7 +347,13 @@ export function VoiceRecorder({ open, onClose, socket, lang, onSent }: Props) {
           <div className="rec-error" role="alert">
             <strong>Couldn't record</strong>
             <span>{error}</span>
+            <span style={{ fontSize: 13, opacity: 0.8 }}>
+              Open this page in Chrome (not a QR-scanner app). Tap the lock icon in the address bar → Permissions → Microphone → Allow.
+            </span>
             <div className="rec-error-actions">
+              <button type="button" className="btn btn-primary" onClick={() => void requestMic()}>
+                Try again
+              </button>
               <button type="button" className="btn btn-ghost" onClick={onClose}>
                 Close
               </button>
@@ -363,20 +386,35 @@ export function VoiceRecorder({ open, onClose, socket, lang, onSent }: Props) {
                 onContextMenu={(e) => e.preventDefault()}
                 onPointerDown={(e) => {
                   e.preventDefault();
+                  if (phaseRef.current === "recording") {
+                    // second tap: stop and send
+                    tapModeRef.current = false;
+                    stopRecording();
+                    return;
+                  }
                   if (phaseRef.current !== "ready") return;
                   try {
                     e.currentTarget.setPointerCapture(e.pointerId);
                   } catch {
                     // ignore
                   }
+                  pressAtRef.current = performance.now();
+                  tapModeRef.current = false;
                   startRecording();
                 }}
                 onPointerUp={(e) => {
                   e.preventDefault();
-                  if (phaseRef.current === "recording") stopRecording();
+                  if (phaseRef.current !== "recording") return;
+                  // A quick tap starts tap mode (tap again to send); a real hold sends on release.
+                  if (performance.now() - pressAtRef.current < 700) {
+                    tapModeRef.current = true;
+                    return;
+                  }
+                  if (!tapModeRef.current) stopRecording();
                 }}
                 onPointerCancel={() => {
-                  if (phaseRef.current === "recording") stopRecording();
+                  // The browser took the touch (scroll / long-press): keep recording, switch to tap mode.
+                  if (phaseRef.current === "recording") tapModeRef.current = true;
                 }}
                 onKeyDown={(e) => {
                   if ((e.key === " " || e.key === "Enter") && !e.repeat) {
@@ -395,11 +433,11 @@ export function VoiceRecorder({ open, onClose, socket, lang, onSent }: Props) {
                   🎙️
                 </span>
                 <span className="rec-hold-label">
-                  {phase === "sending" ? "Sending…" : recording ? `Recording… ${secs}s — release to send` : "Press and hold to record"}
+                  {phase === "sending" ? "Sending…" : recording ? `Recording… ${secs}s — tap to send` : "Tap to record"}
                 </span>
               </button>
               <p className="rec-hint">
-                {recording ? "Speak naturally. It plays out loud on Grandma's TV at full volume." : "Hold the button (or hold Space / Enter) while you talk. Up to 20 seconds."}
+                {recording ? "Speak naturally. It plays out loud on Grandma's TV at full volume." : "Tap the button, talk, then tap again to send (or hold while you talk). Up to 20 seconds."}
               </p>
             </div>
             <div className="rec-caption" aria-live="polite">
