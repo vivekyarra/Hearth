@@ -154,7 +154,7 @@ export const NEEDS: Record<NeedId, NeedSpec> = {
     summarize: (output) => {
       const strs = flatStrings(output);
       const joined = strs.join(" · ");
-      const phones = [...new Set(joined.match(/(?:\+?1[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4})/g) ?? [])].slice(0, 3);
+      const phones = [...new Set(joined.match(/(?<!\d)(?:\+1[\s.-]?(?:\(\d{3}\)|\d{3})[\s.-]?\d{3}[\s.-]?\d{4}|\(\d{3}\)[\s.-]?\d{3}[\s.-]\d{4}|\d{3}[\s.-]\d{3}[\s.-]\d{4})(?!\d)/g) ?? [])].slice(0, 3);
       const place = strs.find((s) => /assistance center|taxpayer assistance/i.test(s)) ?? strs[0] ?? "nearest IRS office";
       return {
         summary: `IRS main line (IRS.gov): 800-829-1040. Nearest office (Google Maps): ${place}${phones.length ? ` · ${phones.join(" / ")}` : ""}. Call the real IRS, never the caller back.`,
@@ -197,31 +197,38 @@ export const NEEDS: Record<NeedId, NeedSpec> = {
     prefer: ["crawl4ai /google/news", "litescrape /google/news", "everyinfra /google_news/search", "search1api /news"],
     claimFor: (c) => c.claims.find((cl) => cl.kind === "secrecy")?.id ?? c.claims.find((cl) => cl.kind === "identity")?.id ?? "claim-identity",
     desired: () => ({
-      query: "IRS impersonation scam warning",
+      query: "IRS impersonation scam",
       category: "news",
-      numResults: 3,
+      numResults: 5,
       startPublishedDate: new Date(Date.now() - 30 * 86400_000).toISOString().slice(0, 10),
     }),
     investigation: { claims: ["identity", "payment", "secrecy"] },
     summarize: (output) => {
       const arrs = findArrays(output, ["results", "articles", "news"]);
       const items = arrs[0] ?? [];
-      const first = items[0] as Record<string, unknown> | undefined;
-      const title = first ? pickStr(first, ["title", "headline", "name"]) : undefined;
-      const outlet = first ? pickStr(first, ["author", "outlet", "source", "publisher", "domain"]) : undefined;
-      const date = first ? pickStr(first, ["publishedDate", "published_date", "publishedAt", "date"]) : undefined;
-      const url = first ? pickStr(first, ["url", "link"]) : findUrl(output);
-      const more = Math.max(0, items.length - 1);
+      const matching = items.filter((it) => /IRS|tax|impersonat|scam/i.test(pickStr(it, ["title", "headline", "name"]) ?? ""));
+      const first = matching[0] as Record<string, unknown> | undefined;
+      if (!first) {
+        return {
+          summary: "No recent IRS-scam news found.",
+          sourceLabel: "Recent news alert",
+        };
+      }
+      const title = pickStr(first, ["title", "headline", "name"]);
+      const outlet = pickStr(first, ["author", "outlet", "source", "publisher", "domain"]);
+      const date = pickStr(first, ["publishedDate", "published_date", "publishedAt", "date"]);
+      const url = pickStr(first, ["url", "link"]) ?? findUrl(output);
+      const more = Math.max(0, matching.length - 1);
       return {
         summary: title
           ? `${outlet ? outlet + " · " : ""}${title}${date ? ` (${String(date).slice(0, 10)})` : ""}${more ? ` — plus ${more} more recent alert${more === 1 ? "" : "s"}.` : ""}`
-          : "No recent alerts found.",
+          : "No recent IRS-scam news found.",
         sourceUrl: url,
         sourceLabel: outlet ? `${outlet} · recent alert` : "Recent news alert",
         quote: title,
       };
     },
-    emptyIsValid: () => false,
+    emptyIsValid: () => true,
   },
   number_check: {
     id: "number_check",
@@ -230,7 +237,10 @@ export const NEEDS: Record<NeedId, NeedSpec> = {
     match: /(web\/search|^\S+ \/search$|\/v1\/search)/i,
     prefer: ["search1api /search", "everyinfra /web/search", "parallel /search"],
     claimFor: (c) => identitySet(c)[0] ?? "claim-identity",
-    desired: (c) => ({ query: `${callerNumberFromTranscript(c) ?? "unknown"} scam reports`, max_results: 5 }),
+    desired: (c) => {
+      const num = callerNumberFromTranscript(c) ?? "unknown";
+      return { query: `${num} scam reports`, search_queries: [`${num} scam reports`, `${num} IRS scam`], max_results: 5 };
+    },
     investigation: { claims: ["identity"] },
     summarize: (output) => {
       const arrs = findArrays(output, ["results", "items", "hits"]);
@@ -260,7 +270,13 @@ export const NEEDS: Record<NeedId, NeedSpec> = {
     match: /(exa \/search|parallel \/search|tavily \/search|keenable \/v1\/search|context\.dev \/web\/search)/i,
     prefer: ["exa /search", "parallel /search", "tavily /search", "keenable /v1/search"],
     claimFor: (c) => identitySet(c)[0] ?? "claim-identity",
-    desired: () => ({ q: "is this a legitimate IRS contact official phone call policy", count: 5 }),
+    desired: () => ({
+      q: "is this a legitimate IRS contact official phone call policy",
+      objective: "Find any evidence that an unsolicited IRS phone call demanding immediate payment with gift cards is legitimate.",
+      search_queries: ["legitimate IRS phone call policy", "IRS official contact verification"],
+      mode: "fast",
+      count: 5,
+    }),
     investigation: { claims: ["identity"] },
     summarize: (output) => {
       const arrs = findArrays(output, ["results", "items", "web"]);
@@ -304,7 +320,11 @@ export const NEEDS: Record<NeedId, NeedSpec> = {
     match: /\/text-to-speech$/i,
     prefer: ["elevenlabs /text-to-speech", "fishaudio /text-to-speech", "heygen /text-to-speech"],
     claimFor: () => "",
-    desired: (_c, extra) => ({ text: extra?.text ?? "", voice: extra?.voice ?? "american-male" }),
+    desired: (_c, extra) => ({
+      text: extra?.text ?? "",
+      voice_id: extra?.voice_id ?? (extra?.voice === "warm-female" ? "EXAVITQu4vr4xnSDxMaL" : "pNInz6obpgDQGcFmaJgB"),
+      model_id: extra?.model_id ?? "eleven_flash_v2_5",
+    }),
     summarize: (output) => ({ summary: /audio|mp3|base64|https?:\/\//i.test(JSON.stringify(output ?? "").slice(0, 4000)) ? "Generated speech audio." : "Provider returned no audio." }),
     emptyIsValid: () => false,
     cacheable: true,
@@ -317,14 +337,15 @@ export const NEEDS: Record<NeedId, NeedSpec> = {
     match: /news/i,
     prefer: ["crawl4ai /google/news", "litescrape /google/news", "everyinfra /google_news/search"],
     claimFor: () => "",
-    desired: () => ({ query: "new phone scams targeting seniors this week", category: "news" }),
+    desired: () => ({ query: "IRS impersonation scam", category: "news" }),
     summarize: (output) => {
-      const arrs = findArrays(output, ["results", "articles", "posts"]);
+      const arrs = findArrays(output, ["results", "articles", "news", "posts"]);
       const items = (arrs[0] ?? []) as Record<string, unknown>[];
-      const titles = items.map((it) => pickStr(it, ["title", "headline"]) ?? "").filter(Boolean);
+      const matching = items.filter((it) => /IRS|tax|impersonat|scam/i.test(pickStr(it, ["title", "headline", "name"]) ?? ""));
+      const titles = matching.map((it) => pickStr(it, ["title", "headline", "name"]) ?? "").filter(Boolean);
       return {
-        summary: titles.length ? `This week: ${titles.slice(0, 3).join(" · ")}` : "No fresh scam alerts this week.",
-        sourceUrl: items[0] ? pickStr(items[0], ["url", "link"]) : undefined,
+        summary: titles.length ? `This week: ${titles.slice(0, 3).join(" · ")}` : "No recent IRS-scam news found.",
+        sourceUrl: matching[0] ? pickStr(matching[0], ["url", "link"]) : undefined,
         quote: titles[0],
       };
     },
@@ -422,7 +443,7 @@ export function buildInputFromSchema(
  * 2. Known-good preferred tools first (need.prefer order).
  * 3. Then Monid's relevance score, then price, then p50 latency.
  */
-export function rankCandidates(results: DiscoverResult[], remainingBudget: number, need?: NeedSpec): DiscoverResult[] {
+export function rankCandidates(results: DiscoverResult[], remainingBudget: number, need?: NeedSpec, applyMatch = true): DiscoverResult[] {
   const key = (r: DiscoverResult) => `${r.provider} ${r.endpoint}`;
   const prefer = need?.prefer ?? [];
   const prefIdx = (r: DiscoverResult) => {
@@ -433,7 +454,7 @@ export function rankCandidates(results: DiscoverResult[], remainingBudget: numbe
     .filter((r) => {
       const status = r.metrics?.status ?? "unknown";
       if (status === "outage") return false;
-      if (need?.match && !need.match.test(key(r))) return false;
+      if (applyMatch && need?.match && !need.match.test(key(r))) return false;
       const p = r.price?.amount?.value ?? 0;
       return p <= remainingBudget + 1e-9;
     })

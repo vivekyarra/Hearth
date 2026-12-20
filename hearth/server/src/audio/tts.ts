@@ -121,14 +121,16 @@ async function synth(text: string, baseName: string, force: boolean): Promise<Au
   const ext = mimeExt(live);
   const file = join(paths.audio, `${baseName}.${ext}`);
   const url = `/audio/${baseName}.${ext}`;
-  if (!force && existsSync(file) && !config.monid.live) {
+  if (!force && existsSync(file)) {
     const { statSync } = await import("node:fs");
-    return { file, url, engine: "local-tts", fixture: true, bytes: statSync(file).size, cached: true };
+    return { file, url, engine: live ? "monid-tts" : "local-tts", fixture: !live, bytes: statSync(file).size, cached: true };
   }
   if (live) {
     try {
       const c = (await import("../hub/caseStore")).store.case;
-      const outcome = c ? await monidUtilityRun("tts", { text, voice: baseName.startsWith("scam") ? "american-male" : "warm-female" }, c.id) : await (await import("../monid/engine")).monidEngine.runUtility("tts", { text, voice: "american-male" });
+      const voiceId = baseName.startsWith("scam") ? "pNInz6obpgDQGcFmaJgB" : "EXAVITQu4vr4xnSDxMaL";
+      const extra = { text, voice_id: voiceId, model_id: "eleven_flash_v2_5", voice: baseName.startsWith("scam") ? "american-male" : "warm-female" };
+      const outcome = c ? await monidUtilityRun("tts", extra, c.id) : await (await import("../monid/engine")).monidEngine.runUtility("tts", extra);
       if (outcome.ok) {
         const link = findDownloadLink(outcome.output);
         if (link) {

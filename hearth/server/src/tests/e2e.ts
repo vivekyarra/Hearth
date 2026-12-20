@@ -264,7 +264,7 @@ async function main() {
   );
 
   // R3: the secrecy demand notifies the family right away.
-  listener.socket.emit("listen:caption", { text: "Do not discuss this with anyone.", final: true });
+  listener.socket.emit("listen:caption", { text: "Do not discuss this with anyone. Call back at 202-555-0194.", final: true });
   const secrecyNotified = await waitFor(
     "R3 secrecy red flag + notification",
     () => {

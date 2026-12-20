@@ -1,64 +1,67 @@
 # HEARTH STATUS
-Last updated: 2026-12-20T23:44:31+05:30 by vivekyarra
-Current milestone: M8 — built, tested and documented end to end in fixture mode with live LLM screens; live Monid webhooks, tunnel, Web Push delivery and Uhale upload are coded but not exercised (see Blocked).
+Last updated: 2026-12-20T23:55:00+05:30 by vivekyarra
+Current milestone: T1/T5/CI-fix complete; T6 pushing for CI green before fast-forwarding `main`. T2–T4 need the human / physical devices (listed under Blocked).
 
 ## Done
-- [x] Read BUILD_SPEC.md, AGENTS.md and `_docs/` references — verified stack, protocol and honesty rules.
-- [x] Monorepo scaffold (Node 24 + TS workspaces `server/` + `web/`) — `hearth/package.json`, `hearth/server/package.json`, `hearth/web/package.json`, tsconfigs, `.gitignore` (`.env`, `.env.*`, `!.env.example`, `data/`, `node_modules/`, `dist/`). Root `.gitignore` also ignores `hearth/data*/` and `*.log`.
-- [x] Server core: config, hub (devices, permissions, case store, actions processor), Monid layer (client, fixtures, cache, budget, redact, needs, engine, webhooks), deterministic rules + claims + verdict, STT/TTS, UI library/generate/prompts/fallbacks (37 `.oui`), frame render + Uhale, Web Push, Scam Weather scheduler, HTTP/socket entry, CLI — `hearth/server/src/**`, `hearth/server/fixtures/monid/*.json` (9 synthetic fixtures). `npm run typecheck` clean; `check-fallbacks.ts` passes; `demo:voice` generated audio.
-- [x] Portable TTS fallback (`server/src/audio/tts.ts`): Windows uses the local SAPI voice; any other platform (Linux/CI) or a failed SAPI call writes a quiet two-tone placeholder WAV so the hub never crashes without a speech engine. It is still labelled as the fixture/simulated local voice, never as real speech; Monid TTS is used only when `MONID_LIVE=1`.
-- [x] Web app: router (`/`, `/tv`, `/gma`, `/papa`, `/rohan`, `/ipad`, `/console`, `/listen`, `/pair`, `/frame-card`, `/frame-export`, `/scammer`), 20-component/10-action OpenUI library mirrored with server, streaming `HearthRenderer`, 4 CSS files, service worker, push helper, QR pairing — `hearth/web/src/**`. `npm run typecheck` clean; `npm run build` → `web/dist` (Vite warns only about chunk size >500 kB).
-- [x] Full socket-level E2E (`server/src/tests/e2e.ts`, `npm run test:e2e`): **PASS — 87 checks passed, 0 failed** in fixture mode with live Nebius LLM screens (final verified run case_2026-12-20_013, plus earlier runs 005/008). Covers health, pairing tokens, permissions/forbidden actions, reset, case start, captions → claims → R1/HOLD (+ "🔥 Pause" notification, debt routed to `family:papa`, identity to `monid`), R3 secrecy, R5 → SCAM_CONFIRMED (+ "⛔ Hang up now"), fixture evidence cards + dossier rows (all `fixture-not-billed`), egress previews, discover → inspect → run timeline, spend $0.0125 ≤ $0.10, Papa `balance_checked 0` / R4 contradiction / negative amount rejected / Rohan forbidden / `verdict_scam`, Rohan voice-note upload → `audio:play` on TV → played → forbidden from Papa, `checkin_safe`, all six roles rendered live by the LLM, `ui:stream` observed, `end_call_confirmed` → CLOSED + "✅ You're safe." + FTC/TIGTA drafts, frame PNG rendered + served, console `ui:regenerate`, Scam Weather (fixture-labelled, sources, frame), case persistence, listener auto-start (`payment+authority+urgency` within 20 s → `auto_start_rule` logged on the new case), console checklist (tunnel unchecked without `PUBLIC_URL`).
-- [x] Real-browser verification + README screenshots (`server/scripts/screens.ts`, `npm run screens`): drives one full IRS case (`case_2026-12-20_014`, fixture Monid runs, live LLM docs for all six roles) via sockets, then opens `/tv`, `/gma`, `/papa`, `/rohan`, `/ipad`, `/console`, `/`, `/pair` in Playwright Chromium and captures `hearth/docs/screens/{tv,gma,papa,rohan,ipad,console,landing,pair}.png`; frame PNG (`frame.png`, 1280×800) rendered by the hub from `/frame-card` via `demo:render_frame`. Result: **all pages rendered, 0 console errors, 0 page errors**. The same pages were reloaded in the user's real Chrome: 0 console errors.
-- [x] Docs: `hearth/README.md` (§15 complete: tagline + video-link placeholder, IC3/I4C data, architecture + claim→verifier table, OpenUI section + embedded screenshots of the same case, Monid usage + truthful live-call table, honesty + roadmap, prior art, setup/tunnel/pairing/demo steps, credits, solo team = vivekyarra); `hearth/.env.example` (all env vars, placeholders only); this `hearth/STATUS.md`.
-- [x] CLI extras: `npm run uhale:login -w server` (headed browser; human signs in to Uhale; storage state saved to `data/uhale-state.json`), `npm run screens`, root script wiring.
-- [x] CI workflow (`.github/workflows/ci.yml`, `ubuntu-latest`, Node 24, no secrets, `MONID_LIVE=0`, `PUBLIC_URL=""`): `npm ci` → `playwright install --with-deps chromium` → `npm run typecheck` → `npm run build` → `check-fallbacks.ts` → start hub and run `npm run test:e2e`; uploads the hub log on failure. Runs on every branch push, PR and manual dispatch.
-- [x] Root `README.md` (pitch, CI badge, screenshot, quick start, links) and root `.gitignore`.
+- [x] **T1 — Monid fixes** (`hearth/server/src/monid/needs.ts`, `hearth/server/src/audio/tts.ts`, `hearth/server/src/scheduler/scamWeather.ts`, `hearth/server/src/tests/e2e.ts`):
+  - `recent_alerts` & `scam_weather`: query `"IRS impersonation scam"`, filter titles matching `/IRS|tax|impersonat|scam/i`, honest fallback `"No recent IRS-scam news found."`
+  - `real_contact`: phone regex requires separators or `+1` (no bare 10-digit IDs).
+  - `tts`: inspected `elevenlabs /text-to-speech` (free) & `/voices` (free); uses real voice IDs (`pNInz6obpgDQGcFmaJgB` Adam American male for scammer, `EXAVITQu4vr4xnSDxMaL` Sarah American female for TV) and `eleven_flash_v2_5` ($0.04/1k chars). Cached to `hearth/data/audio/scam-irs.mp3` (180,183 bytes, runId `01MAAAZ5SS246B86F7Q42YWCVA`, **$0.00772**).
+  - `legit_crosscheck` & `number_check`: added `search_queries` (plus `objective`/`mode`) so `parallel /search` fits its inspected schema.
+  - `scamWeather.ts`: passed `need` (and `live` flag) into `rankCandidates` so Scam Weather picks a real news endpoint.
+  - **Live E2E verified (`case_2026-12-20_022`, `PORT=8788 MONID_LIVE=1`)**: **PASS — 84 checks passed, 0 failed.** All **6 relevant evidence cards** arrived for **$0.00440** (≤ $0.05 cap!) + Scam Weather (`01MAAB1BBC07T38XFXFKGF1Q04`, $0.00012, 4 real IRS news sources).
+- [x] **CI fixture-mode fix** (`hearth/server/src/monid/needs.ts`, `hearth/server/src/monid/engine.ts`, `hearth/server/src/scheduler/scamWeather.ts`):
+  - Root cause: `need.match` regexes written for live Monid endpoint names filtered out bundled fixture candidates (`jina /reader`, `exa /search`, `brave-search /web/search`), causing fixture E2E to time out waiting for `SCAM_CONFIRMED`.
+  - Fix: pass `applyMatch = this.client.live` (and `live` in `scamWeather.ts`) into `rankCandidates` so live routing keeps strict endpoint matching while fixture mode matches bundled fixtures.
+  - **Verified locally in fixture mode (`PORT=8789 MONID_LIVE=0`)**: **PASS — 87 checks passed, 0 failed** (6 evidence cards, 6 dossier rows, 6 egress previews, Scam Weather, frame PNG, listener auto-start).
+- [x] **T5 — Demo polish** (`hearth/web/src/components/Common.tsx`, `Tv.tsx`, `Gma.tsx`, `Papa.tsx`, `Rohan.tsx`, `Ipad.tsx`):
+  - Visible disclosure `"Simulated scam call (AI voice) · Simulated IRS account lookup"` added to TV, Grandma's phone, Papa's phone, Rohan's phone, and iPad board.
+  - Verified `Console.tsx` displays no API keys.
+  - `npm run typecheck` and `npm run build` clean.
+- [x] **T6 — README & submission assets** (`hearth/README.md`, `hearth/docs/SUBMIT.md`):
+  - Added full live Monid runs table (including `case_2026-12-20_020`, `demo_voice`, `case_2026-12-20_022`, `scam_weather`) and removed the `"pending"` note.
+  - Added `hearth/docs/SUBMIT.md` with 81-char one-liner, X/LinkedIn post tagging `@openuidev` with repo URL and `<VIDEO_URL_PLACEHOLDER>`, and tracks (Wildcard, Best Use of Monid, Leaderboard).
 
 ## In progress
-- Nothing blocking for the fixture-mode demo. Remaining for submission (human): record the 1-minute video, put the link in `hearth/README.md`, optionally make real Monid recording runs (`MONID_LIVE=1`) and add their receipts to the README table.
+- [ ] **CI green & merge to `main`**: commit and push `feat/hearth-app`, wait for GitHub Actions CI green, then fast-forward `main` and push `main`.
 
 ## Blocked / decisions needed from human
-- Live Monid **webhooks**, live push delivery and Uhale upload were **not** exercised end to end. Live Monid run/budget/billing calls did run during brief tests (see spend log below). To test webhooks: set `PUBLIC_URL` (cloudflared at `C:\Program Files (x86)\cloudflared\cloudflared.exe tunnel --url http://localhost:8787`), restart hub, register `PUBLIC_URL/webhooks/monid` in Monid with `MONID_WEBHOOK_SECRET`.
-- Uhale cloud upload is untested against a real account (`UHALE_UPLOAD_URL` empty; selectors are best-effort). Manual fallback `/frame-export` PNG download works.
-- Web Push delivery to a phone/watch was not exercised (VAPID keys empty in `.env`; hub generates `data/vapid.json`; needs HTTPS + a real browser subscription).
-- Phone mic capture on `/listen` needs HTTPS (works on localhost/desktop Chrome only). No tunnel was started.
-- Monid voice (`demo:voice`) and STT in fixture mode use the local voice / placeholder tone / fixture replay, labelled simulated on screen.
+- **T2 (Tunnel & webhooks):** Start Cloudflare tunnel `& "C:\Program Files (x86)\cloudflared\cloudflared.exe" tunnel --url http://localhost:8787`, put the printed `https://*.trycloudflare.com` URL in `hearth/.env` as `PUBLIC_URL`, restart the hub, and register `PUBLIC_URL/webhooks/monid` in the Monid dashboard with `MONID_WEBHOOK_SECRET`.
+- **T3 (Real-device run):** Pair TV, gma-phone, papa (on 4G), rohan, and ipad from `/pair` using the tunnel URL. Place a real call on speakerphone with `/listen` open on the laptop, run the full IRS story 3× in a row (≤ 60 s each), and report any device quirks (D-pad focus, autoplay, Safari mic/recording, Android push).
+- **T4 (Photo frame):** Run `npm run uhale:login -w server` and sign in once to Uhale (or download the PNG from `/frame-export` and send it to the frame from the Uhale phone app).
+- **Filming:** Record the ~1-minute demo video and replace `<VIDEO_URL_PLACEHOLDER>` in `hearth/docs/SUBMIT.md` and `hearth/README.md`.
 
 ## Deviations from BUILD_SPEC
-- HOLD dwell: R1 → HOLD is guaranteed for `HOLD_MIN_MS = 2500 ms` (`server/src/engine/verdict.ts`) before R5 may escalate to `SCAM_CONFIRMED`; `caseStore.armHoldEscalation()` re-evaluates after the dwell via a `noop` mutation. `store.on("changed")` centralises `afterStateChange` (notifications, TV lines, STT triggers) so timer-driven transitions behave like captions.
-- `store.setUi` broadcasts/persists generated screens.
-- LLM generation hardening: `LLM_TIMEOUT_MS` (default 20 s) per attempt with one retry then fallback; `triggerSignature` ignores `source === "llm"` claims so supplementary LLM claims don't abort/regenerate all six screens; new cases generate immediately, later changes debounce 1.5 s; stale in-flight generations are dropped if the status changed.
-- Fixture honesty: in fixture mode every cost state is normalised to `fixture-not-billed` (evidence receipt, dossier row, timeline step detail, timeout branch, cache hit) — never "billed $…".
-- `EvidenceCard.receipt` schema loosened to `z.any().optional()` in both libraries because the LLM passes a `Receipt(...)` ref (as the prompt instructs); the live card always renders the receipt from case/billing data, the prop is display fallback only.
-- Web client Socket.io uses `transports: ["websocket"]` (avoids benign 400 from a half-upgraded polling request in the console).
-- TV focus/scroll: on a new screen the stage scrolls to the top and only auto-focuses the first action button if it is already in view (previously auto-focused an evidence link far down, hiding "HANG UP NOW"); arrow keys still use spatial navigation.
-- `auto_start_rule` is logged on the newly started case (after `startCase`), so the event log actually contains it.
-- README numbering: sections 1–9 (Honesty is §5, Prior art §6, Setup §7, Credits §8, Team §9) vs the spec's list order; all 10 required items are present.
-- `web/src/styles.css` split into 4 CSS files under `web/src/styles/`; `react-router-dom` added for routing; `server/scripts/screens.ts` added as a test/screenshot utility.
-- `demo:render_frame` (console only) renders the frame PNG on demand for the active case; frame PNG also renders automatically 2.3 s after CLOSED and on Scam Weather.
-- Portable local TTS fallback (non-Windows placeholder tone) added for Linux/CI; Windows still uses SAPI.
+- `rankCandidates` now takes `applyMatch = true`; `engine.ts` and `scamWeather.ts` pass `this.client.live` / `live` so fixture mode matches bundled fixtures while live mode enforces strict endpoint regexes.
+- Previous deviations remain unchanged (HOLD dwell 2.5 s, fixture-not-billed normalisation, websocket transport, TV spatial nav, portable TTS fallback).
 
 ## How to run right now
-The hub is **not running** right now. Start it:
-```
+```powershell
 cd C:\Users\vivek\Downloads\burn\hearth
-npm install
+npm run typecheck
 npm run build
-npm start                  # hub + built web on http://localhost:8787 (fixture mode with the local .env)
-# other terminals:
-npm run test:e2e           # 87-check socket E2E against the running hub (fixture mode)
-npm run screens            # drive one case + refresh docs/screens/*.png (hub must be running)
-npm run demo:reset         # reset case (or press Reset on /console)
-npm run demo:voice         # (re)generate simulated scam audio if missing
-npx tsx server/src/cli.ts weather   # run Scam Weather once (fixture)
-npx tsx server/scripts/check-fallbacks.ts   # validate 37 fallback .oui files
+npm start                  # hub + built web on http://localhost:8787
+npm run test:e2e           # 87-check socket E2E against running hub
 ```
-For a CI-like run without the local `.env`/LLM/Monid keys, launch with overrides `MONID_LIVE=0` and `PORT=8787` (do **not** set `MONID_LIVE=1` for tests).
-Pages: `/` landing · `/pair` QR pairing · `/console` judge console (token auto-fetched on localhost) · `/listen` microphone listener · `/scammer` scripted caller · `/tv` `/gma` `/papa` `/rohan` `/ipad` (use `?t=<token>` from `/pair`) · `/frame-export` PNG download.
 
 ## Monid spend log
-Total live spend recorded in local ledgers: **$0.01320** (15 live calls on 2026-12-20, all `fixture: false`); every other run is fixture mode (`MONID_LIVE=0`, `fixture-not-billed`).
-- `hearth/data/monid-ledger.json` (restored local data): 9 live entries, **$0.00268** — cases `case_2026-12-20_017` and `case_2026-12-20_019` (providers dataforseo, mapsdataai, crawl4ai, sft, fishaudio, context.dev, litescrape; first seen 23:36–23:39 local).
-- `hearth/data_live_ci_sim_2026-12-20/monid-ledger.json` (preserved; do not delete): 6 live entries, **$0.01052** — cases `case_2026-12-20_019`, `case_2026-12-20_021`, `scam_weather` (providers tavily $0.008, crawl4ai, context.dev, litescrape). This happened when a local hub already listening on port 8788 in live mode was hit by a CI-simulation E2E attempt; the attempt was stopped and no further live calls were made.
-- Row-by-row receipts are in `hearth/README.md` §4. Remaining credit is not independently verified here; the local fixture wallet is simulated and must not be read as real credit.
+Total live spend recorded across local ledgers: **$0.02884** (28 live calls on 2026-12-20, all `fixture: false`).
+- Earlier smoke/CI-sim tests (15 calls): **$0.01320** (details in `hearth/README.md` §4).
+- `case_2026-12-20_020` (5 calls, **$0.00340**):
+  - `official_rules` `context.dev/web/scrape/markdown` `01MAAAWWW7AA4NBSVX0AAVF4K5` `$0.00200`
+  - `real_contact` `crawl4ai/google/maps-places` `01MAAAX0FYJBCYQHYQJVJGKYR8` `$0.00013`
+  - `script_reports` `litescrape/reddit/search` `01MAAAX4AWWJS5ZBCZQR6RSM28` `$0.00015`
+  - `recent_alerts` `crawl4ai/google/news` `01MAAAXE98DRZH209M3C79228A` `$0.00012`
+  - `legit_crosscheck` `parallel/search` `01MAAAXPCNG0PTVVQR07ERBXDJ` `$0.00100`
+- `demo_voice` (1 call, **$0.00772**):
+  - `tts` `elevenlabs/text-to-speech` `01MAAAZ5SS246B86F7Q42YWCVA` `$0.00772` (`data/audio/scam-irs.mp3`, 180,183 bytes)
+- `case_2026-12-20_022` (6 calls, **$0.00440** — full 6/6 evidence cards, 84/84 E2E PASS):
+  - `official_rules` `context.dev/web/scrape/markdown` `01MAAB043145H4KD3T5TBPVYSD` `$0.00200`
+  - `real_contact` `crawl4ai/google/maps-places` `01MAAB07FTKJ3F3T2BSXPZSHYJ` `$0.00013`
+  - `script_reports` `litescrape/reddit/search` `01MAAB0AZ16QFK301ZKXRZZVFH` `$0.00015`
+  - `recent_alerts` `crawl4ai/google/news` `01MAAB0S09T8NN9B2E43QPYWGH` `$0.00012`
+  - `legit_crosscheck` `parallel/search` `01MAAB0YAFSGY47ETQN93CW70C` `$0.00100`
+  - `number_check` `search1api/search` `01MAAB151J14J0NSD7MS09WPAV` `$0.00100`
+- `scam_weather` (1 call, **$0.00012**):
+  - `scam_weather` `crawl4ai/google/news` `01MAAB1BBC07T38XFXFKGF1Q04` `$0.00012`
+- Wallet on last live case: `$10.97568` → `$10.97228` (approx. `$10.97` remaining after Scam Weather).

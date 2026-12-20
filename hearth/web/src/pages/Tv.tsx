@@ -290,6 +290,23 @@ export function Tv() {
         ) : null}
         {audioNote ? <div className="tv-audio-note">{audioNote}</div> : null}
 
+        <div
+          style={{
+            position: "absolute",
+            bottom: 18,
+            left: 48,
+            right: 48,
+            textAlign: "center",
+            fontSize: 22,
+            color: "rgba(255,255,255,0.72)",
+            letterSpacing: "0.02em",
+            pointerEvents: "none",
+            zIndex: 30,
+          }}
+        >
+          Simulated scam call (AI voice) · Simulated IRS account lookup
+        </div>
+
         {started && !hub.connected ? <div className="tv-offline">Reconnecting to Hearth…</div> : null}
 
         <audio

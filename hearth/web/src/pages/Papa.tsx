@@ -246,6 +246,9 @@ export function Papa() {
           That action didn't go through: {hub.lastResult.reason ?? "not allowed"}
         </div>
       ) : null}
+      <p className="demo-disclosure" style={{ padding: "8px 12px 16px", fontSize: 12, opacity: 0.72, textAlign: "center" }}>
+        Simulated scam call (AI voice) · Simulated IRS account lookup
+      </p>
     </div>
   );
 }

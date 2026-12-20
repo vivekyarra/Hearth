@@ -152,7 +152,7 @@ export class MonidEngine extends EventEmitter {
       });
     }
     void caseId;
-    const ranked = rankCandidates(decision.candidates, remainingUsd, need);
+    const ranked = rankCandidates(decision.candidates, remainingUsd, need, this.client.live);
     if (ranked.length === 0) {
       return { decision: null, reason: decision.candidates.length === 0 ? "discover returned no tools" : `no affordable healthy candidate within remaining budget $${remainingUsd.toFixed(4)}` };
     }
@@ -214,7 +214,7 @@ export class MonidEngine extends EventEmitter {
         // Refresh discover (Skipping the candidates already tried).
         const cached = this.routing.get(need.id);
         if (!cached) break;
-        const ranked = rankCandidates(cached.candidates, budget.remainingUsd, need);
+        const ranked = rankCandidates(cached.candidates, budget.remainingUsd, need, this.client.live);
         const tried = candidateIdx;
         decision = { ...cached, candidates: ranked.slice(tried) };
         if (decision.candidates.length === 0) break;

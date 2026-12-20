@@ -98,7 +98,7 @@ export function Footer({ config, wallet }: { config?: { monid: { live: boolean }
   const simulated = wallet?.simulated ?? !config?.monid.live;
   return (
     <footer className="page-foot">
-      <span>Hearth · your family checks, together.</span>
+      <span>Simulated scam call (AI voice) · Simulated IRS account lookup</span>
       <span className={simulated ? "foot-fixture" : "foot-live"}>{simulated ? "Monid fixtures: synthetic data, not billed" : "Monid live: real credit"}</span>
     </footer>
   );

@@ -181,9 +181,22 @@ The app defaults to fixture mode (`MONID_LIVE=0`). During development on 2026-12
 | 2026-12-20 | case_2026-12-20_021 | real_contact | crawl4ai /google/maps-places | `01MAAABQRNHQ0VD9PS27JJYW67` | $0.00013 |
 | 2026-12-20 | case_2026-12-20_021 | script_reports | litescrape /reddit/search | `01MAAABVJVEEJJZJYNK2DKGG2H` | $0.00015 |
 | 2026-12-20 | case_2026-12-20_021 | recent_alerts | crawl4ai /google/news | `01MAAAC939H7AJA81BC9C5JWRF` | $0.00012 |
-| **Total** | | | | **15 live calls** | **$0.01320** |
+| 2026-12-20 | case_2026-12-20_020 | official_rules | context.dev /web/scrape/markdown | `01MAAAWWW7AA4NBSVX0AAVF4K5` | $0.00200 |
+| 2026-12-20 | case_2026-12-20_020 | real_contact | crawl4ai /google/maps-places | `01MAAAX0FYJBCYQHYQJVJGKYR8` | $0.00013 |
+| 2026-12-20 | case_2026-12-20_020 | script_reports | litescrape /reddit/search | `01MAAAX4AWWJS5ZBCZQR6RSM28` | $0.00015 |
+| 2026-12-20 | case_2026-12-20_020 | recent_alerts | crawl4ai /google/news | `01MAAAXE98DRZH209M3C79228A` | $0.00012 |
+| 2026-12-20 | case_2026-12-20_020 | legit_crosscheck | parallel /search | `01MAAAXPCNG0PTVVQR07ERBXDJ` | $0.00100 |
+| 2026-12-20 | demo_voice | tts | elevenlabs /text-to-speech | `01MAAAZ5SS246B86F7Q42YWCVA` | $0.00772 |
+| 2026-12-20 | case_2026-12-20_022 | official_rules | context.dev /web/scrape/markdown | `01MAAB043145H4KD3T5TBPVYSD` | $0.00200 |
+| 2026-12-20 | case_2026-12-20_022 | real_contact | crawl4ai /google/maps-places | `01MAAB07FTKJ3F3T2BSXPZSHYJ` | $0.00013 |
+| 2026-12-20 | case_2026-12-20_022 | script_reports | litescrape /reddit/search | `01MAAB0AZ16QFK301ZKXRZZVFH` | $0.00015 |
+| 2026-12-20 | case_2026-12-20_022 | recent_alerts | crawl4ai /google/news | `01MAAB0S09T8NN9B2E43QPYWGH` | $0.00012 |
+| 2026-12-20 | case_2026-12-20_022 | legit_crosscheck | parallel /search | `01MAAB0YAFSGY47ETQN93CW70C` | $0.00100 |
+| 2026-12-20 | case_2026-12-20_022 | number_check | search1api /search | `01MAAB151J14J0NSD7MS09WPAV` | $0.00100 |
+| 2026-12-20 | scam_weather | scam_weather | crawl4ai /google/news | `01MAAB1BBC07T38XFXFKGF1Q04` | $0.00012 |
+| **Total** | | | | **28 live calls** | **$0.02884** |
 
-> Recording runs for the demo video are still pending; any live calls they make will be added here from `data/monid-ledger.json` — never invented. In fixture mode every console line says `fixture: true`, `fixture-not-billed`, `$0.00`.
+> Full live case `case_2026-12-20_022` produced all **6 evidence cards** for **$0.00440** (plus **$0.00772** for the cached ElevenLabs scam-voice MP3 and **$0.00012** for live Scam Weather). In fixture mode (`MONID_LIVE=0`) every console line says `fixture: true`, `fixture-not-billed`, `$0.00`.
 
 ---
 

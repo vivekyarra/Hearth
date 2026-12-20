@@ -230,7 +230,7 @@ export function Ipad() {
 
       {hub.status === "ok" ? (
         <footer className="ipad-foot">
-          <span>Hearth keeps the evidence. You decide what to file.</span>
+          <span>Simulated scam call (AI voice) · Simulated IRS account lookup</span>
           <span className="ipad-foot-links">
             <a href="https://reportfraud.ftc.gov/" target="_blank" rel="noreferrer">
               reportfraud.ftc.gov ↗

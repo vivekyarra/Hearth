@@ -106,7 +106,7 @@ export async function runScamWeather(opts: { skipCache?: boolean } = {}): Promis
       }
       const budget = new CaseBudget(config.monid.caseBudgetUsd, 0);
       const discovered = await client.discover(need.discoverQuery, 8, "scam_weather");
-      const ranked = rankCandidates(discovered, budget.remainingUsd);
+      const ranked = rankCandidates(discovered, budget.remainingUsd, need, live);
       if (ranked.length === 0) return { ok: false, error: `no affordable healthy candidate (${discovered.length} discovered)` };
       let lastErr = "no candidate ran";
       for (let i = 0; i < Math.min(2, ranked.length); i++) {

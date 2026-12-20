@@ -236,6 +236,9 @@ export function Gma() {
       {hub.status === "ok" ? (
         <footer className="gma-foot">
           <WatchAlertsCard hub={hub} household={household} />
+          <p className="demo-disclosure" style={{ marginTop: 8, fontSize: 12, opacity: 0.72, textAlign: "center" }}>
+            Simulated scam call (AI voice) · Simulated IRS account lookup
+          </p>
         </footer>
       ) : null}
     </div>
