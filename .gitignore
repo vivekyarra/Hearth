@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 data/
+hearth/data*/
 *.log
 
 # Dependencies and build output
