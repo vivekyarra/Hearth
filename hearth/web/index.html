@@ -9,6 +9,45 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <title>Hearth</title>
+    <script>
+      // Shims for old Safari (iPad mini 2 / iOS 12): APIs core-js does not cover.
+      (function () {
+        if (typeof globalThis === "undefined") window.globalThis = window;
+        var c = window.crypto || (window.crypto = {});
+        if (typeof c.randomUUID !== "function") {
+          c.randomUUID = function () {
+            var b = new Uint8Array(16);
+            if (c.getRandomValues) c.getRandomValues(b); else for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+            b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+            var h = []; for (var j = 0; j < 16; j++) h.push((b[j] + 256).toString(16).slice(1));
+            return h.slice(0, 4).join("") + "-" + h.slice(4, 6).join("") + "-" + h.slice(6, 8).join("") + "-" + h.slice(8, 10).join("") + "-" + h.slice(10).join("");
+          };
+        }
+        // zod builds an int64 range with BigInt() at load time; Hearth never uses int64 schemas.
+        if (typeof window.BigInt !== "function") {
+          window.BigInt = function (v) { return Number(v); };
+        }
+        if (window.AbortSignal && typeof AbortSignal.timeout !== "function" && window.AbortController) {
+          AbortSignal.timeout = function (ms) { var ac = new AbortController(); setTimeout(function () { ac.abort(); }, ms); return ac.signal; };
+        }
+      })();
+    </script>
+    <script>
+      // Show startup errors on screen (older tablets have no dev console).
+      (function () {
+        function show(msg) {
+          var root = document.getElementById("root");
+          if (root && root.childNodes.length) return;
+          var box = document.getElementById("boot-error") || document.createElement("pre");
+          box.id = "boot-error";
+          box.style.cssText = "white-space:pre-wrap;font:14px monospace;color:#7a1f1f;background:#fff3f0;padding:16px;margin:16px;border-radius:8px";
+          box.textContent = (box.textContent ? box.textContent + "\n" : "Hearth could not start on this browser:\n") + msg;
+          if (!box.parentNode) document.body.appendChild(box);
+        }
+        window.addEventListener("error", function (e) { show(String(e.message || e.error) + (e.filename ? " @ " + e.filename + ":" + e.lineno : "")); });
+        window.addEventListener("unhandledrejection", function (e) { show("Promise: " + String(e.reason && e.reason.message || e.reason)); });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

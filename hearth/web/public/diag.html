@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hearth check</title></head>
+<body style="font:20px -apple-system,Helvetica,sans-serif;padding:24px;background:#fff;color:#111">
+<h1 style="font-size:28px">Hearth device check</h1>
+<div id="out">If you can read only this line, JavaScript is off.</div>
+<script>
+var lines = [];
+function add(k, v) { lines.push("<b>" + k + ":</b> " + v); document.getElementById("out").innerHTML = lines.join("<br>"); }
+add("Browser", navigator.userAgent);
+add("ES modules", ("noModule" in document.createElement("script")) ? "yes" : "NO");
+add("Promise", typeof Promise !== "undefined" ? "yes" : "NO");
+add("WebSocket", typeof WebSocket !== "undefined" ? "yes" : "NO");
+add("localStorage", (function(){ try { localStorage.setItem("x","1"); return "yes"; } catch (e) { return "NO (" + e.message + ")"; } })());
+var x = new XMLHttpRequest();
+x.open("GET", "/ipad?probe=" + Date.now());
+x.onload = function () { add("Server reachable", "yes (" + x.status + ")"); };
+x.onerror = function () { add("Server reachable", "NO"); };
+x.send();
+</script>
+</body></html>

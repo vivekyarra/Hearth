@@ -22,7 +22,9 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^18.3.26",
     "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-legacy": "^7.2.1",
     "@vitejs/plugin-react": "^5.1.0",
+    "terser": "^5.51.4",
     "typescript": "^5.9.3",
     "vite": "^7.1.12"
   }
