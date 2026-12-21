@@ -2,7 +2,7 @@
 
 ### Scams win when you're alone. Hearth makes sure you never are.
 
-[![CI](https://github.com/vivekyarra/Hearty/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vivekyarra/Hearty/actions/workflows/ci.yml)
+[![CI](https://github.com/vivekyarra/Hearth/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vivekyarra/Hearth/actions/workflows/ci.yml)
 ![OpenUI](https://img.shields.io/badge/UI-OpenUI-ff6b35)
 ![Monid](https://img.shields.io/badge/Investigation-Monid-6c5ce7)
 ![Node 24](https://img.shields.io/badge/Node-24-339933)
@@ -176,9 +176,41 @@ npm run typecheck      # server + web
 npm run test:e2e       # 87-check end-to-end suite against a running hub
 ```
 
+### Project structure
+
+```
+hearth/
+├── server/            Node hub: Express + Socket.io
+│   └── src/
+│       ├── engine/    red-flag rules, claim routing, verdict rules R1–R6
+│       ├── monid/     Monid client, needs, budget, receipts, webhooks
+│       ├── ui/        OpenUI library, role prompts, validator, 37 fallback screens
+│       ├── audio/     speech-to-text and voice lines
+│       ├── frame/     photo-frame card rendering
+│       └── tests/     87-check end-to-end suite
+├── web/               React + Vite client, one app for every device
+│   └── src/
+│       ├── openui/    OpenUI components and renderer
+│       └── pages/     tv, gma, papa, rohan, ipad, console, listen, pair
+└── docs/media/        stills from the demo
+```
+
+## 🧗 Challenges we ran into
+
+- **Making an LLM safe in an emergency.** We split responsibilities cleanly: deterministic rules own every verdict and every number, and the model only designs the screen. A validator plus 37 fallback screens mean a screen is always ready in time.
+- **Seven devices, one moment.** Status changes are broadcast instantly while screen regeneration is debounced per role, so every device flips together without flooding the LLM.
+- **Hearing the call in a real living room.** The listener runs from the phone's speaker with echo cancellation and live captions, so Hearth reacts to the words as they're spoken.
+- **A 2013 iPad.** We added a legacy build with targeted polyfills so the family board runs on iOS 12.
+
+## 📚 What we learned
+
+- Generative UI shines when every person needs a *different* interface for the *same* moment. That's exactly what OpenUI made easy.
+- Runtime tool discovery with Monid turns "which API do I call?" into a per-claim decision made with live prices, schemas and receipts.
+- The strongest anti-scam feature is the family itself. Software just has to bring them into the room in time.
+
 ## 🏆 What we're proud of
 
-- **A real house, filmed live:** filmed live on a TV, three phones, an iPad and a Wi-Fi photo frame, all driven by one case.
+- **A real house, filmed live:** a TV, three phones, an iPad and a Wi-Fi photo frame, all driven by one case.
 - **Generative UI with a job:** OpenUI isn't decoration here. It decides what each person in the family sees and can do, in the moment it matters.
 - **Monid as a real investigator:** runtime tool discovery, billed receipts, a budget and verified webhooks. A whole rescue costs a third of a cent.
 - **Safety stays in code:** the LLM never decides a verdict or handles money.
