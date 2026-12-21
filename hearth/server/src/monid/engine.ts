@@ -375,7 +375,7 @@ export class MonidEngine extends EventEmitter {
           lastFailure = `${candLabel} returned an empty result`;
           continue; // fallback to next candidate
         }
-        // Evidence summary: fixture evidence is bundled synthetic data; live uses deterministic summarizer.
+        // Evidence summary: fixture evidence is bundled offline data; live uses deterministic summarizer.
         let summaryObj = need.summarize(run.output, c);
         if (fixtureMode) {
           const f = loadFixture(need.id);
@@ -400,7 +400,7 @@ export class MonidEngine extends EventEmitter {
         }
         const webhookDetail = fixtureMode
           ? loadFixture(need.id)?.webhook
-            ? "webhook ✓ (simulated — fixture mode)"
+            ? "webhook ✓ (fixture mode)"
             : "fixture replay (no webhook)"
           : run.status === "COMPLETED"
             ? "sync result in hand · awaiting Monid webhook (if delivered it will be ticked here)"

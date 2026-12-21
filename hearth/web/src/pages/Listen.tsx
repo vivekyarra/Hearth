@@ -397,7 +397,7 @@ export function Listen() {
               </div>
             </div>
             <p className="listen-fine">
-              Chunks are stored by the hub and sent to Monid speech-to-text. In fixture mode the synthetic transcript is replayed only when the
+              Chunks are stored by the hub and sent to Monid speech-to-text. In fixture mode the bundled transcript is replayed only when the
               spoken words actually match the demo script — and it's labelled as a fixture, never as live proof.
             </p>
             <div className={`listen-auto-note ${hub.armed ? "" : "is-off"}`}>

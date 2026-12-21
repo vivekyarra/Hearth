@@ -97,7 +97,7 @@ function verifierText(cl: Pick<Claim, "verifier">, family: { papa: string; rohan
 function ReceiptView({ provider, cost, runId, state }: { provider: string; cost: number; runId: string; state: CostState }) {
   const fixture = state === "fixture-not-billed";
   return (
-    <div className={`c-receipt rs-${state}${fixture ? " is-fixture" : ""}`} title={fixture ? "Fixture run: synthetic data, no Monid credit was spent" : "Receipt from Monid billing data"}>
+    <div className={`c-receipt rs-${state}${fixture ? " is-fixture" : ""}`} title={fixture ? "Fixture run: offline replay, no Monid credit was spent" : "Receipt from Monid billing data"}>
       <span className="c-receipt-icon" aria-hidden>
         🧾
       </span>
@@ -301,7 +301,7 @@ const EvidenceCard = defineComponent({
         <article className={`c-evidence${fixture ? " is-fixture" : ""}`}>
           <div className="c-evidence-top">
             <span className="c-evidence-label">Evidence</span>
-            {fixture ? <span className="c-fixture-chip" title="Synthetic fixture data — no Monid credit was spent">SIMULATED FIXTURE · not billed</span> : null}
+            {fixture ? <span className="c-fixture-chip" title="Offline fixture data — no Monid credit was spent">FIXTURE MODE · not billed</span> : null}
           </div>
           <p className="c-evidence-summary">{live.summary}</p>
           <div className="c-evidence-foot">
@@ -328,7 +328,7 @@ const EvidenceCard = defineComponent({
       <article className={`c-evidence${fixture ? " is-fixture" : ""}`}>
         <div className="c-evidence-top">
           <span className="c-evidence-label">Evidence</span>
-          {fixture ? <span className="c-fixture-chip">SIMULATED FIXTURE · not billed</span> : null}
+          {fixture ? <span className="c-fixture-chip">FIXTURE MODE · not billed</span> : null}
         </div>
         <p className="c-evidence-summary">{props.summary}</p>
         <div className="c-evidence-foot">{props.source ? <span className="c-source">{props.source}</span> : null}</div>
@@ -421,7 +421,7 @@ const SimulatedLookup = defineComponent({
     const [revealed, setRevealed] = useState(false);
     return (
       <section className={`c-lookup${revealed ? " is-revealed" : ""}`} aria-label="Simulated lookup">
-        <div className="c-lookup-ribbon">SIMULATED · demo only</div>
+        <div className="c-lookup-ribbon">SIMULATED LOOKUP</div>
         <h3 className="c-lookup-title">{props.title}</h3>
         <div className="c-lookup-row">
           <span className="c-lookup-label">{props.label}</span>
@@ -668,9 +668,9 @@ const CostMeter = defineComponent({
         </div>
         <div className="c-cost-evidence">
           Evidence from {caseData?.evidence.length ?? 0} source{(caseData?.evidence.length ?? 0) === 1 ? "" : "s"} · {formatCost(spent)}
-          {caseData && caseData.evidence.some((e) => e.monid.fixture) ? <span className="c-fixture-chip">simulated fixtures · not billed</span> : null}
+          {caseData && caseData.evidence.some((e) => e.monid.fixture) ? <span className="c-fixture-chip">fixture mode · not billed</span> : null}
         </div>
-        {simulated ? <div className="c-cost-note">Fixture mode — simulated wallet, nothing billed.</div> : null}
+        {simulated ? <div className="c-cost-note">Fixture mode — nothing billed.</div> : null}
       </div>
     );
   },

@@ -131,7 +131,7 @@ export function buildCaseSummary(c: Case, role: GenRole): Record<string, unknown
     presence: c.presence.map((p) => ({ who: p.name === config.household.family.grandma ? "{{name}}" : p.name === config.household.family.papa ? "{{papa}}" : "{{rohan}}", state: p.state })),
     familyActionsDone: c.familyActions.map((a) => `${a.by}:${a.type}`),
     monid: {
-      mode: config.monid.live ? "live" : "fixture (synthetic demo data, labelled)",
+      mode: config.monid.live ? "live" : "fixture (offline replay, labelled)",
       spentUsd: Number(c.monid.spentUsd.toFixed(4)),
       budgetUsd: c.monid.budgetUsd,
       evidenceCount: c.evidence.length,

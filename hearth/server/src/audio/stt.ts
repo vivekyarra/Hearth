@@ -7,7 +7,7 @@ import { monidUtilityRun } from "../monid/engine";
 /**
  * Monid speech-to-text (ElevenLabs Scribe) for the evidence transcript (BUILD §11.8).
  * Live mode: sends the recorded audio to the routed STT endpoint through the engine.
- * Fixture mode: replays the SYNTHETIC stt fixture; every run is labelled fixture-not-billed.
+ * Fixture mode: replays the bundled stt fixture; every run is labelled fixture-not-billed.
  */
 
 interface SttSegment {

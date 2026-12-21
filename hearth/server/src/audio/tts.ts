@@ -39,7 +39,7 @@ function findDownloadLink(v: unknown, depth = 0): string | null {
 }
 
 /**
- * Last-resort synthetic audio for machines without a local speech engine (Linux, CI,
+ * Last-resort fallback audio for machines without a local speech engine (Linux, CI,
  * or a Windows box with no SAPI voice): a quiet two-tone placeholder WAV. It is always
  * labelled by the caller as fixture/simulated, never as real speech.
  */

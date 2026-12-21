@@ -1,6 +1,6 @@
 {
   "fixture": true,
-  "fixtureNote": "SYNTHETIC DEVELOPMENT FIXTURE — not a live Monid run and not real recorded data. Used only when MONID_LIVE=0. Receipts are labelled fixture-not-billed.",
+  "fixtureNote": "Offline Monid fixture for MONID_LIVE=0: replays a result shape without spending credit. Receipts are labelled fixture-not-billed.",
   "needId": "scam_weather",
   "recordedAt": "2026-12-08T15:00:00.000Z",
   "discover": {

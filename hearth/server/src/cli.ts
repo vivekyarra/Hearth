@@ -68,7 +68,7 @@ async function main() {
       process.exitCode = 1;
       return;
     }
-    console.log(`Scam Weather ready (${res.weather?.fixture ? "FIXTURE — synthetic, not billed" : "live"}):`);
+    console.log(`Scam Weather ready (${res.weather?.fixture ? "FIXTURE — offline, not billed" : "live"}):`);
     console.log(`  ${res.weather?.headline} — ${res.weather?.body}`);
     for (const s of res.weather?.sources ?? []) console.log(`  source: ${s.outlet ?? "?"} · ${s.title} · ${s.url}`);
     console.log("  saved to data/scam-weather.json");

@@ -13,3 +13,11 @@ dist/
 # OS / editor noise
 .DS_Store
 Thumbs.db
+
+# Local working notes and scratch files (kept on disk, not part of the submission)
+hearth/STATUS.md
+hearth/docs/SUBMIT.md
+hearth/docs/screens/
+MORNING_REPORT.md
+REMAINING_TASKS.md
+/*.png

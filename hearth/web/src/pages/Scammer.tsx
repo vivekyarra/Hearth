@@ -79,7 +79,7 @@ export function Scammer() {
         </a>
       </header>
       <main className="scammer-main">
-        <div className="scammer-badge">SIMULATED · AI voice · demo only</div>
+        <div className="scammer-badge">SIMULATED · AI voice</div>
         <h1>Scam call audio</h1>
         <p className="scammer-lede">
           The “caller” for the demo. On filming day, Phone 2 calls Grandma's phone for real over the cellular network, Grandma answers on

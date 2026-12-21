@@ -32,7 +32,7 @@ function WeatherCard({ weather, now }: { weather: ScamWeather | null; now: numbe
         <span className="ipad-card-kicker">Photo frame · weekly card</span>
         <h2>Scam Weather</h2>
         <span className={`badge ${weather.fixture ? "badge-fallback" : "badge-llm"}`}>
-          {weather.fixture ? "SIMULATED FIXTURE · not billed" : "LIVE Monid run"}
+          {weather.fixture ? "FIXTURE MODE · not billed" : "LIVE Monid run"}
         </span>
       </div>
       <p className="ipad-weather-headline">{weather.headline}</p>

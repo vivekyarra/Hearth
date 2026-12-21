@@ -8,7 +8,7 @@ import { config, HEARTH_ROOT, paths } from "../config";
  * (thesysdev/burn-the-chat-cookbook/monid/reddit-times/src/monid.ts, credited in README).
  *
  * Transport is selected by config: MONID_LIVE=1 + key → live API; otherwise replays the bundled
- * SYNTHETIC fixtures and labels every receipt "fixture-not-billed".
+ * bundled offline fixtures and labels every receipt "fixture-not-billed".
  */
 
 export interface DiscoverResult {
@@ -100,7 +100,7 @@ interface FixtureFile {
 
 const BUNDLED_FIXTURES = join(HEARTH_ROOT, "server", "fixtures", "monid");
 
-/** Copy bundled synthetic fixtures into data/monid-fixtures on first boot (non-destructive). */
+/** Copy bundled offline fixtures into data/monid-fixtures on first boot (non-destructive). */
 export function ensureFixturesCopied() {
   try {
     mkdirSync(paths.fixtures, { recursive: true });

@@ -71,8 +71,8 @@ export function StatusPill({ status }: { status: Verdict | string | null | undef
 export function ModePill({ wallet, live }: { wallet?: WalletInfo | null; live?: boolean }) {
   const simulated = live === undefined ? wallet?.simulated ?? true : !live;
   return (
-    <span className={`mode-pill ${simulated ? "is-fixture" : "is-live"}`} title={simulated ? "Synthetic Monid fixtures — no real credit is spent" : "Live Monid — real credit"}>
-      {simulated ? "MONID FIXTURES · simulated, not billed" : "MONID LIVE · real credit"}
+    <span className={`mode-pill ${simulated ? "is-fixture" : "is-live"}`} title={simulated ? "Offline Monid fixtures — no credit is spent" : "Live Monid — real credit"}>
+      {simulated ? "MONID FIXTURES · not billed" : "MONID LIVE · real credit"}
     </span>
   );
 }
@@ -99,7 +99,7 @@ export function Footer({ config, wallet }: { config?: { monid: { live: boolean }
   return (
     <footer className="page-foot">
       <span>Simulated scam call (AI voice) · Simulated IRS account lookup</span>
-      <span className={simulated ? "foot-fixture" : "foot-live"}>{simulated ? "Monid fixtures: synthetic data, not billed" : "Monid live: real credit"}</span>
+      <span className={simulated ? "foot-fixture" : "foot-live"}>{simulated ? "Monid fixtures: offline replay, not billed" : "Monid live: real credit"}</span>
     </footer>
   );
 }

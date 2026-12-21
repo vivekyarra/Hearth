@@ -281,7 +281,7 @@ function CostWalletPanel({ c, wallet, cs, now }: { c: Case | null; wallet: Walle
         <h2>
           <span aria-hidden>🪙</span> Cost meter &amp; wallet
         </h2>
-        <span className={`mode-pill ${live ? "is-live" : "is-fixture"}`}>{live ? "LIVE" : "FIXTURE · simulated, not billed"}</span>
+        <span className={`mode-pill ${live ? "is-live" : "is-fixture"}`}>{live ? "LIVE" : "FIXTURE · not billed"}</span>
       </header>
       <div className="cost-big">
         <div className="cost-big-row">
@@ -305,7 +305,7 @@ function CostWalletPanel({ c, wallet, cs, now }: { c: Case | null; wallet: Walle
             </span>
             <strong>{end === null ? "—" : formatUsd(end)}</strong>
           </span>
-          <span className="wallet-sub">{live ? "Monid wallet (live credit)" : "Simulated wallet — fixture mode (not real credit)"}</span>
+          <span className="wallet-sub">{live ? "Monid wallet (live credit)" : "Fixture wallet (no real credit)"}</span>
         </div>
         <div className="wallet-box">
           <span className="wallet-label">Daily cap</span>
@@ -319,7 +319,7 @@ function CostWalletPanel({ c, wallet, cs, now }: { c: Case | null; wallet: Walle
           </span>
         </div>
       </div>
-      {!live ? <p className="cpanel-fine">MONID_LIVE=0: every run above is a recorded synthetic fixture. Receipts say “fixture · not billed”, and the wallet is simulated.</p> : null}
+      {!live ? <p className="cpanel-fine">MONID_LIVE=0: every run above is an offline fixture replay. Receipts say “fixture · not billed”, and the wallet is a fixture wallet.</p> : null}
       <div className="cpanel-footnote">Updated {timeAgo(now, now)} · refreshed on every run</div>
     </section>
   );

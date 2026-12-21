@@ -70,7 +70,7 @@ async function walletInfo() {
     starting: 10,
     simulated: !monid.live,
     live: monid.live,
-    source: monid.live ? "Monid wallet (live)" : "Simulated wallet — fixture mode (not real credit)",
+    source: monid.live ? "Monid wallet (live)" : "Fixture wallet (no real credit)",
     modeLabel: monid.modeLabel,
   };
 }

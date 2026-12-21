@@ -140,7 +140,7 @@ export class ActionProcessor extends EventEmitter {
         balance = null;
       }
     }
-    return { balance, simulated: !live, source: live ? "Monid wallet (live)" : "Simulated wallet — fixture mode (not real credit)", live };
+    return { balance, simulated: !live, source: live ? "Monid wallet (live)" : "Fixture wallet (no real credit)", live };
   }
 
   queueInvestigation(c: Case): NeedId[] {
@@ -438,14 +438,14 @@ export class ActionProcessor extends EventEmitter {
     if (!c || c.id !== caseId) return;
     if (sttService.chunkCount === 0) return;
     if (!config.monid.live) {
-      // Fixture mode: replay the synthetic STT fixture at most once per case, and only when the
+      // Fixture mode: replay the bundled STT fixture at most once per case, and only when the
       // spoken words actually match the demo script (never rewrite unrelated speech with fixture text).
       if (this.sttStarted.has(caseId)) return;
       const text = c.transcript.segments.map((s) => s.text).join(" ").toLowerCase();
       const hits = ["irs", "gift card", "arrest", "4,800", "officer", "discuss", "owe"].filter((k) => text.includes(k)).length;
       if (hits < 2) {
         this.sttStarted.add(caseId);
-        store.mutate("monid", "monid_skipped", () => {}, { needId: "stt", reason: "fixture STT replay skipped — spoken words do not match the synthetic fixture" });
+        store.mutate("monid", "monid_skipped", () => {}, { needId: "stt", reason: "fixture STT replay skipped — spoken words do not match the bundled fixture" });
         return;
       }
       if (!force && !["HOLD", "SCAM_CONFIRMED", "SAFE_LEGIT"].includes(c.status)) return;
@@ -679,10 +679,10 @@ export class ActionProcessor extends EventEmitter {
       id: "wallet",
       label: "Wallet ≥ $5",
       ok: walletOk,
-      detail: wallet === null ? "balance unavailable" : `$${wallet.toFixed(2)}${monid.live ? " (live)" : " (simulated fixture wallet — not real credit)"}`,
+      detail: wallet === null ? "balance unavailable" : `$${wallet.toFixed(2)}${monid.live ? " (live)" : " (fixture wallet — no real credit)"}`,
     });
     out.push({ id: "llm", label: "LLM reachable", ok: config.llm.configured, detail: config.llm.configured ? `${config.llm.model} @ ${config.llm.baseUrl}` : "LLM not configured — hand-authored fallback screens are used (labelled on console)" });
-    out.push({ id: "monid", label: "Monid mode", ok: monid.live ? walletOk : true, detail: monid.live ? "LIVE — runs spend real credit" : "FIXTURE — synthetic Monid data, receipts labelled fixture-not-billed" });
+    out.push({ id: "monid", label: "Monid mode", ok: monid.live ? walletOk : true, detail: monid.live ? "LIVE — runs spend real credit" : "FIXTURE — offline Monid replay, receipts labelled fixture-not-billed" });
     return out;
   }
 }

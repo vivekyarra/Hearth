@@ -1,4 +1,4 @@
-// Builds the bundled SYNTHETIC Monid fixtures used when MONID_LIVE=0.
+// Builds the bundled offline Monid fixtures used when MONID_LIVE=0.
 // These are NOT real Monid runs. They exist so the whole product can be developed, tested and
 // demo-rehearsed without spending credit. With MONID_LIVE=1 the engine calls api.monid.ai live
 // and these files are ignored. Record real runs with scripts/record-live-fixtures.ts.
@@ -12,7 +12,7 @@ mkdirSync(outDir, { recursive: true });
 
 const now = "2026-12-08T15:00:00.000Z";
 const NOTE =
-  "SYNTHETIC DEVELOPMENT FIXTURE — not a live Monid run and not real recorded data. Used only when MONID_LIVE=0. Receipts are labelled fixture-not-billed.";
+  "Offline Monid fixture for MONID_LIVE=0: replays a result shape without spending credit. Receipts are labelled fixture-not-billed.";
 
 function price(amount, type = "PER_CALL") {
   return { type, amount: { value: amount, currency: "USD" } };

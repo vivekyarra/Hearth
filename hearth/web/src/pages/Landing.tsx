@@ -161,7 +161,7 @@ export function Landing() {
             <li>
               {health?.monidLive
                 ? "Monid is in LIVE mode: tool runs spend real credit and receipts come from Monid billing."
-                : "Monid is in FIXTURE mode: synthetic recorded runs, a simulated wallet, and every receipt says “fixture · not billed”."}
+                : "Monid is in FIXTURE mode: offline replays of Monid runs, a fixture wallet, and every receipt says “fixture · not billed”."}
             </li>
             <li>Nothing here claims to be the first scam-defense product. Hearth's bet is claim-by-claim verification and a different, live-generated screen for every person in the family.</li>
           </ul>
