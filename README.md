@@ -10,12 +10,12 @@
 
 **Hearth turns every screen a family already owns into one live defence against a scam call.** When a fake "IRS officer" calls Grandma, the TV turns red, every phone in the family lights up, each person gets the one job only they can do, and Monid checks every claim the caller makes, within seconds.
 
+### ▶ [Watch the 2-minute demo](https://youtu.be/UKLw2eMx1jc)
+
+Filmed live on a real TV, three phones, an iPad and a Wi-Fi photo frame.
+
 <p align="center">
-  <a href="https://youtu.be/UKLw2eMx1jc">
-    <img src="https://img.youtube.com/vi/UKLw2eMx1jc/maxresdefault.jpg" alt="Watch the Hearth demo" width="720">
-  </a>
-  <br>
-  <b>▶ <a href="https://youtu.be/UKLw2eMx1jc">Watch the 2-minute demo</a></b>, filmed live on a real TV, three real phones and a real photo frame.
+  <img src="hearth/docs/media/screen-tv-hang-up.jpg" width="100%" alt="The TV during the call: HANG UP NOW">
 </p>
 
 ---
@@ -44,10 +44,12 @@ One scam call becomes **one live case**, and every device renders its own intera
 | 🧑‍⚖️ **Console** | Judges and builders | The OpenUI program behind every screen, the Monid timeline, receipts and budget. |
 
 <p align="center">
-  <img src="hearth/docs/media/call.jpg" width="49%" alt="Grandma answers the call">
-  <img src="hearth/docs/media/hang-up-now.jpg" width="49%" alt="The TV turns red: HANG UP NOW">
-  <img src="hearth/docs/media/voice-note-on-tv.jpg" width="49%" alt="The grandson's voice note plays on the TV">
-  <img src="hearth/docs/media/safe.jpg" width="49%" alt="You're safe. You did the right thing.">
+  <img src="hearth/docs/media/screen-grandma.jpg" width="24%" alt="Grandma's phone: one button, I hung up">
+  <img src="hearth/docs/media/screen-papa-check.jpg" width="24%" alt="Papa's phone: check the debt claim">
+  <img src="hearth/docs/media/screen-rohan.jpg" width="24%" alt="Rohan's phone: record a voice note for Grandma">
+  <img src="hearth/docs/media/screen-grandma-safe.jpg" width="24%" alt="Grandma's phone after she hangs up: You're safe">
+  <br>
+  <sub>Grandma · Papa · Rohan · Grandma after she hangs up</sub>
 </p>
 
 **The flow in the demo:**
@@ -64,8 +66,11 @@ One scam call becomes **one live case**, and every device renders its own intera
 Every family screen is **generated live by an LLM in OpenUI Lang** and rendered with `@openuidev/react-lang`. There are no hand-built pages per device: one component library, one live case, a different screen for each person.
 
 <p align="center">
-  <img src="hearth/docs/media/openui-lang.jpg" width="46%" alt="OpenUI Lang generated live for Grandma's phone">
-  <img src="hearth/docs/media/photo-frame.jpg" width="52%" alt="The photo frame shows the warning card">
+  <img src="hearth/docs/media/openui-lang.jpg" width="40%" alt="OpenUI Lang generated live for Grandma's phone">
+  <img src="hearth/docs/media/screen-ipad.jpg" width="58%" alt="iPad family board: every claim and its evidence">
+  <br>
+  <img src="hearth/docs/media/screen-tv-safe.jpg" width="58%" alt="The TV after Grandma hangs up: You're safe">
+  <img src="hearth/docs/media/screen-frame.jpg" width="40%" alt="The photo frame card">
 </p>
 
 - **One library, per-role subsets.** 20 components and 10 actions are defined once (`web/src/openui/library.tsx`, mirrored for prompting in `server/src/ui/library.ts`). Each role gets only the components that suit it: the TV gets `BigMessage`, `VerdictBanner`, `StepCountdown`, `EvidenceCard`; Grandma gets `ActionButton`; Papa gets `ClaimCard`, `CheckTask`, `CostMeter`; Rohan gets `VoiceNoteButton`; the frame gets only `FrameCard`.
@@ -104,7 +109,7 @@ Monid is Hearth's investigator. **No tool is hard-coded:** for every claim the c
 | Any recent alerts about it? | crawl4ai · `/google/news` | `01MAB9S5F6KGBN39QXVQE9BD5D` | $0.00012 |
 | Independent second-source cross-check | parallel · `/search` | `01MAB9SCXBY1MFJ2CPBXB2FBWQ` | $0.00100 |
 
-Across the build Hearth made **75 live Monid runs for $0.055 in total**, and every run has a receipt in the case ledger.
+Across the build Hearth made **80 live Monid runs for $0.059 in total**, and every run has a receipt in the case ledger.
 
 **Monid needs** (`server/src/monid/needs.ts`): `official_rules`, `real_contact`, `script_reports`, `recent_alerts`, `legit_crosscheck`, `number_check` (when a caller number is spoken), `stt`, `tts` and `scam_weather`, a scheduled watcher that turns this week's new scams into a card for the photo frame.
 
